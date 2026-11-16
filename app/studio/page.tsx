@@ -24,8 +24,8 @@ const DOWNLOADS = [
   { label: "Studio mark", detail: "SVG", href: "/brand/suwexa-mark.svg" },
   { label: "Wordmark", detail: "SVG", href: "/brand/suwexa-wordmark.svg" },
   { label: "Studio key art", detail: "WebP", href: "/images/studio/hero-wide.webp" },
-  { label: "Carrom Crest key art", detail: "WebP", href: "/images/carrom-crest/key-art.webp" },
-  { label: "Carrom Crest trailer", detail: "MP4, 1080p", href: "/video/carrom-crest-trailer-1080.mp4" },
+  { label: "Carrom Crest key art", detail: "WebP", href: "/images/carrom-crest/key-art-film.webp" },
+  { label: "Carrom Crest trailer", detail: "MP4, 1080p", href: "/video/carrom-crest-film-1080.mp4" },
 ];
 
 export default function StudioPage() {

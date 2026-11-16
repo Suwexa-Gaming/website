@@ -63,16 +63,20 @@ export type Game = {
 
 const CARROM = "/images/carrom-crest";
 
+/** The public listing. The environment variable only exists to point somewhere else. */
+const CARROM_PLAY_URL =
+  process.env.NEXT_PUBLIC_CARROM_CREST_PLAY_URL || "https://play.google.com/store/apps/details?id=dev.carromcrest.game";
+
 export const games: Game[] = [
   {
     slug: "carrom-crest",
     title: "Carrom Crest",
     subtitle: "The Shattered Crest",
-    status: process.env.NEXT_PUBLIC_CARROM_CREST_PLAY_URL ? "available" : "in-development",
+    status: "available",
     genre: "Board game with a story",
     platforms: ["Android"],
     engine: "Godot 4",
-    version: "2.0.1",
+    version: "2.0.2",
     summary:
       "Carrom with real physics and a story of its own. Travel 21 invented lands, face the Keeper who guards each shard at the table, and bring colour back to a broken world.",
     description: [
@@ -80,10 +84,10 @@ export const games: Game[] = [
       "Around the table is a world. The Great Crest hung over the First Board and it kept the peace, until it was broken. Each land has its own painted setting, its own verse and its own original music, and each victory brings colour back to a land under the Stillness. It also costs someone something.",
     ],
     keyArt: {
-      src: `${CARROM}/key-art.webp`,
+      src: `${CARROM}/key-art-film.webp`,
       width: 1280,
       height: 720,
-      alt: "Carrom Crest key art: the golden Great Crest cracking apart in front of a mountain range under an aurora, beside the game's logo.",
+      alt: "Carrom Crest key art: the game's golden logo under the Great Crest, standing on a desert plain in front of two pyramids.",
     },
     world: {
       src: `${CARROM}/world-crest.webp`,
@@ -96,22 +100,27 @@ export const games: Game[] = [
       alt: "Carrom Crest logo",
     },
     trailer: {
-      full1080: "/video/carrom-crest-trailer-1080.mp4",
-      full720: "/video/carrom-crest-trailer-720.mp4",
-      teaser: "/video/carrom-crest-teaser.mp4",
-      poster: `${CARROM}/trailer-poster.webp`,
-      posterAlt: "A frame from the trailer: the Great Crest hanging over a snowy range under an aurora, with the line Above it hung the Great Crest.",
+      full1080: "/video/carrom-crest-film-1080.mp4",
+      full720: "/video/carrom-crest-film-720.mp4",
+      teaser: "/video/carrom-crest-film-loop.mp4",
+      poster: `${CARROM}/key-art-film.webp`,
+      posterAlt: "The Carrom Crest logo in gold under the Great Crest, on a desert plain in front of two pyramids.",
       width: 1920,
-      height: 916,
+      height: 1080,
       duration: "0:40",
       isoDuration: "PT40S",
-      uploadDate: "2026-11-06",
+      uploadDate: "2026-11-16",
     },
     screens: [
       {
+        src: `${CARROM}/match-2d.webp`,
+        alt: "A carrom match on the 2D board, seen from above: the aim guide runs from the striker across the table, with both scores and the prize at the top.",
+        caption: "The 2D board, the standard table",
+      },
+      {
         src: `${CARROM}/match-table.webp`,
         alt: "A 3D carrom match in progress: coins clustered at the centre of a glossy table, the striker on the baseline, scores at the top of the screen.",
-        caption: "A match, with the aim guide on the striker",
+        caption: "A 3D table, one tap away",
       },
       {
         src: `${CARROM}/keeper-niran.webp`,
@@ -131,12 +140,12 @@ export const games: Game[] = [
       {
         src: `${CARROM}/friend-room.webp`,
         alt: "A friend room with a five-digit code and three players listed, offering to start a three-player match for points.",
-        caption: "A room for friends on the same network",
+        caption: "A same-Wi-Fi room for friends",
       },
       {
-        src: `${CARROM}/titles-road.webp`,
-        alt: "A winding road of locked and unlocked title emblems, with Pathfinder as the next title.",
-        caption: "Eight titles, from Wanderer to Crestbearer",
+        src: `${CARROM}/player-card.webp`,
+        alt: "The player card: a compass emblem with the title Wanderer, the player's name and numbers, and the Journey road leading to a sealed next title.",
+        caption: "The player card, and the first step of the Journey",
       },
       {
         src: `${CARROM}/crest-broken.webp`,
@@ -161,7 +170,7 @@ export const games: Game[] = [
         items: [
           "Coins that slide, collide and rebound naturally",
           "Slingshot aiming with an optional compass guide and power meter",
-          "3D tables with real-wood boards, or a classic 2D view",
+          "The 2D board as the standard table, with 3D tables and 3D worlds one tap away",
         ],
       },
       {
@@ -169,15 +178,15 @@ export const games: Game[] = [
         items: [
           "A computer opponent on Easy, Medium or Hard that plans real shots, including bank shots",
           "Pass and play with 2 or 4 players on one phone",
-          "Carrom, Freestyle and Disc Pool modes, with Pro Rules for experienced players",
+          "Carrom, Pro Rules, Freestyle and Disc Pool, with boards, strikers and coin designs in the store",
         ],
       },
       {
-        title: "Friends in one room",
+        title: "Play with friends",
         items: [
-          "2, 3 or 4 phones on the same Wi-Fi or hotspot, joined with a 5-digit code",
-          "One on one, two teams, or three players each for themselves",
-          "No account and no internet connection needed",
+          "2 to 4 phones in a private online room, joined with a 6-digit code",
+          "Same-Wi-Fi rooms for playing with no internet, and no account either way",
+          "A player card with 21 titles, forged emblems and sigils, a banner for every land and a stats page",
         ],
       },
     ],
@@ -185,15 +194,15 @@ export const games: Game[] = [
       { label: "Platform", value: "Android" },
       { label: "Genre", value: "Board game" },
       { label: "Players", value: "1 to 4" },
-      { label: "Connection", value: "Plays offline" },
+      { label: "Connection", value: "Offline, or online with friends" },
       { label: "Account", value: "None needed" },
-      { label: "Ads", value: "None in version 2.0.1" },
+      { label: "Ads", value: "Rewarded, and some between matches" },
     ],
     store: {
       name: "Google Play",
       packageId: "dev.carromcrest.game",
-      url: process.env.NEXT_PUBLIC_CARROM_CREST_PLAY_URL ?? null,
-      pendingNote: "The public Google Play listing is being prepared.",
+      url: CARROM_PLAY_URL,
+      pendingNote: "",
     },
     privacyUrl: "/games/carrom-crest/privacy",
   },

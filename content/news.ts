@@ -16,6 +16,27 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "carrom-crest-2-0-2-is-on-google-play",
+    title: "Carrom Crest 2.0.2 is on Google Play",
+    date: "2026-11-16",
+    category: "Release",
+    excerpt: "Carrom Crest is out on Google Play, with the full story, online rooms for friends and a new trailer.",
+    image: {
+      src: "/images/carrom-crest/feature-graphic.webp",
+      alt: "The Carrom Crest logo in gold under the Great Crest, on a desert plain in front of two pyramids.",
+      width: 1024,
+      height: 500,
+    },
+    body: [
+      "Carrom Crest 2.0.2 is live on Google Play as of 16 November 2026. The download button on the Carrom Crest page now leads to the listing.",
+      "The Shattered Crest is the whole story now: 21 lands, a Keeper in each, original music for every land and a new opening film that walks you through the Citadel before the Crest breaks.",
+      "Friends no longer need to share a network. Open a private online room, pass on its 6-digit code, and 2 to 4 phones can play from anywhere. Same-Wi-Fi rooms remain for playing with no internet at all.",
+      "The 2D board is now the standard table, with 3D tables and 3D worlds one tap away. The player card has been rebuilt, with 21 titles to climb, forged emblems and sigils, a banner for every land and a stats page. Carrom, Pro Rules, Freestyle and Disc Pool are all in, and the store holds boards, strikers and coin designs.",
+      "This version also carries ads through AdMob: rewarded ads you choose to watch, and an occasional full-screen ad between matches, never during play. The game's privacy policy has been updated to cover ads and online rooms.",
+      "There is a new trailer too: 40 seconds, on the Carrom Crest page.",
+    ],
+  },
+  {
     slug: "the-studio-opens-its-doors",
     title: "The studio opens its doors",
     date: "2026-11-06",

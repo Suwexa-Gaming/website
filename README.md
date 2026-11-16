@@ -34,7 +34,7 @@ art/key-art/  Source of the studio key art
 
 **Publish news:** add an entry to the top of `content/news.ts`. Use the real date.
 
-**Open the Carrom Crest download:** set `NEXT_PUBLIC_CARROM_CREST_PLAY_URL` once the Google Play listing is public. The download button then appears and the game is marked as available.
+**Carrom Crest download:** the Google Play link is set in `content/games.ts`. `NEXT_PUBLIC_CARROM_CREST_PLAY_URL` overrides it if the listing ever moves.
 
 **Connect the contact form:** set `RESEND_API_KEY`, `CONTACT_TO_EMAIL` and `CONTACT_FROM_EMAIL`. Until then the form opens the visitor's email app with the message filled in.
 

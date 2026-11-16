@@ -89,8 +89,8 @@ export function Showcase() {
         <div className="grid gap-8 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-5">
             <Discipline index="D" title="Mobile gaming">
-              The phone is a serious place to play. Carrom Crest needs no account and no connection, and it puts friends
-              on one table with nothing more than a shared Wi-Fi and a five-digit code.
+              The phone is a serious place to play. Carrom Crest needs no account. Friends join one table with a six-digit
+              code from anywhere, or over a shared Wi-Fi with no internet at all.
             </Discipline>
             <div className="mt-16 md:mt-28">
               <Discipline index="E" title="User experience">
