@@ -107,9 +107,9 @@ export const games: Game[] = [
       posterAlt: "The Carrom Crest logo in gold under the Great Crest, on a desert plain in front of two pyramids.",
       width: 1920,
       height: 1080,
-      duration: "0:40",
-      isoDuration: "PT40S",
-      uploadDate: "2026-11-16",
+      duration: "1:01",
+      isoDuration: "PT1M1S",
+      uploadDate: "2026-11-22",
     },
     screens: [
       {
