@@ -76,7 +76,7 @@ export const games: Game[] = [
     genre: "Board game with a story",
     platforms: ["Android"],
     engine: "Godot 4",
-    version: "2.0.2",
+    version: "2.0.4",
     summary:
       "Carrom with real physics and a story of its own. Travel 21 invented lands, face the Keeper who guards each shard at the table, and bring colour back to a broken world.",
     description: [
@@ -113,14 +113,34 @@ export const games: Game[] = [
     },
     screens: [
       {
-        src: `${CARROM}/match-2d.webp`,
-        alt: "A carrom match on the 2D board, seen from above: the aim guide runs from the striker across the table, with both scores and the prize at the top.",
-        caption: "The 2D board, the standard table",
+        src: `${CARROM}/play/wood-1.webp`,
+        alt: "A carrom match on a warm wooden board: the striker bursts into flame on a six-shot streak while the aim guide points across the table.",
+        caption: "Set the board ablaze",
       },
       {
-        src: `${CARROM}/match-table.webp`,
-        alt: "A 3D carrom match in progress: coins clustered at the centre of a glossy table, the striker on the baseline, scores at the top of the screen.",
-        caption: "A 3D table, one tap away",
+        src: `${CARROM}/play/wood-2.webp`,
+        alt: "The final table against Oliver on a deep blue board, with a 200k prize and the queen in play.",
+        caption: "The Final Table awaits",
+      },
+      {
+        src: `${CARROM}/play/wood-3.webp`,
+        alt: "A rose-wood carrom board mid-match, with the aim guide lined up on a cut shot.",
+        caption: "Master every strike",
+      },
+      {
+        src: `${CARROM}/play/wood-4.webp`,
+        alt: "A wooden board with a striped frame and a rainbow striker, coins scattered after the break.",
+        caption: "Claim your colours",
+      },
+      {
+        src: `${CARROM}/play/wood-5.webp`,
+        alt: "The 3D view: a light wooden carrom table in perspective on a crimson background.",
+        caption: "Rule the 3D table",
+      },
+      {
+        src: `${CARROM}/play/wood-7.webp`,
+        alt: "A pale golden wooden board with teal frame edges and the aim guide drawn from the striker.",
+        caption: "Forge your legend",
       },
       {
         src: `${CARROM}/keeper-niran.webp`,
@@ -133,11 +153,6 @@ export const games: Game[] = [
         caption: "The World Tour",
       },
       {
-        src: `${CARROM}/shard-recovered.webp`,
-        alt: "A golden compass in a snowy mountain land under an aurora, with the caption Shard 5 of 21.",
-        caption: "Shard 5 of 21",
-      },
-      {
         src: `${CARROM}/friend-room.webp`,
         alt: "A friend room with a five-digit code and three players listed, offering to start a three-player match for points.",
         caption: "A same-Wi-Fi room for friends",
@@ -146,16 +161,6 @@ export const games: Game[] = [
         src: `${CARROM}/player-card.webp`,
         alt: "The player card: a compass emblem with the title Wanderer, the player's name and numbers, and the Journey road leading to a sealed next title.",
         caption: "The player card, and the first step of the Journey",
-      },
-      {
-        src: `${CARROM}/crest-broken.webp`,
-        alt: "The opening of the story: the Great Crest bursting apart in a ring of light above a dark table.",
-        caption: "The prologue: the Crest breaks",
-      },
-      {
-        src: `${CARROM}/first-board.webp`,
-        alt: "The First Board, a carrom table carved from stone on a summit, beneath the Great Crest, with the line Then, one night.",
-        caption: "The First Board",
       },
     ],
     lands: [
@@ -196,7 +201,7 @@ export const games: Game[] = [
       { label: "Players", value: "1 to 4" },
       { label: "Connection", value: "Offline, or online with friends" },
       { label: "Account", value: "None needed" },
-      { label: "Ads", value: "Rewarded, and some between matches" },
+      { label: "Ads", value: "Optional rewarded, and one after each match" },
     ],
     store: {
       name: "Google Play",

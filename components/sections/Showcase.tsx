@@ -102,8 +102,8 @@ export function Showcase() {
           <div className="grid grid-cols-2 gap-4 md:col-span-6 md:col-start-7 md:gap-6">
             <figure className="relative aspect-[9/16] overflow-hidden bg-ink-2" data-reveal="image">
               <Image
-                src="/images/carrom-crest/match-table.webp"
-                alt="Carrom Crest on a phone: a match with the striker on the baseline and the aim guide showing."
+                src="/images/carrom-crest/play/wood-1.webp"
+                alt="Carrom Crest on a phone: a wooden board with a blazing striker and the aim guide showing."
                 fill
                 sizes="(min-width: 768px) 25vw, 50vw"
                 className="object-cover"
