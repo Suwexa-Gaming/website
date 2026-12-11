@@ -25,7 +25,7 @@ export function ArticleCard({ article, large = false, priority = false }: { arti
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </span>
         <span className={`display mt-3 block ${large ? "display-lg" : "display-md"}`}>
-          <span className="link-line pb-1">{article.title}</span>
+          <span className="link-line title-line">{article.title}</span>
         </span>
         <span className="lede mt-4 block max-w-xl !text-[1.05rem]">{article.excerpt}</span>
       </Link>

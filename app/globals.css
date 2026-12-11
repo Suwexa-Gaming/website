@@ -200,6 +200,13 @@ body {
   .link-line:hover {
     background-size: 100% 1px;
   }
+
+  /* For titles that wrap (news cards). Display lines sit closer together (0.92) than the font's own box,
+     so a line at the bottom of that box cuts through the next line's capitals. This puts it just under
+     the letters instead: the font's height above the baseline (0.876em) plus 0.08em. */
+  .title-line {
+    background-position: 0 0.956em;
+  }
 }
 
 /* Long legal documents. */
