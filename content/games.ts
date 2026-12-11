@@ -47,6 +47,8 @@ export type Game = {
   logo: GameImage & { width: number; height: number };
   /** 1200 x 630 card shown when the game's page is shared. Without it, the key art is used. */
   share?: GameImage;
+  /** The store icon, square. Released games with one get a card in the footer. */
+  icon?: GameImage;
   trailer?: GameTrailer;
   /** Portrait 1080 x 1920 captures taken from the game. */
   screens: GameImage[];
@@ -114,6 +116,10 @@ export const games: Game[] = [
       width: 1389,
       height: 1000,
       alt: "Carrom Crest logo",
+    },
+    icon: {
+      src: `${CARROM}/icon.webp`,
+      alt: "Carrom Crest app icon: a striker with the Crest's compass star, a black coin and the red queen on dark wood.",
     },
     share: {
       src: `${CARROM}/share-card.jpg`,

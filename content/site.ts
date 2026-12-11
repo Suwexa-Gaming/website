@@ -32,3 +32,16 @@ export const principles: readonly { title: string; statement: string; detail?: s
     statement: "Updates are written up on this site, with their dates.",
   },
 ];
+
+export type SocialName = "Facebook" | "YouTube" | "Instagram" | "Reddit";
+
+/**
+ * The studio's own pages on other sites, linked from the footer. Plain links only, with no embedded
+ * feeds or buttons, so nothing from these sites loads here. An entry shows once its address is filled in.
+ */
+export const social: readonly { name: SocialName; href: string }[] = [
+  { name: "Facebook", href: "https://www.facebook.com/suwexastudio/" },
+  { name: "YouTube", href: "https://www.youtube.com/@SuwexaGaming" },
+  { name: "Instagram", href: "https://www.instagram.com/suwexagaming/" },
+  { name: "Reddit", href: "https://www.reddit.com/user/suwexagaming/" },
+];
