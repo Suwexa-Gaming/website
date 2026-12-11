@@ -29,6 +29,15 @@ export type GameTrailer = {
   uploadDate: string;
 };
 
+/** A silent loop from the game's own film: a tall cut in two sizes and a wide band of it, each with a still. */
+export type GameFilm = {
+  wide: string;
+  tall: string;
+  tallSmall: string;
+  posterWide: string;
+  posterTall: string;
+};
+
 export type Game = {
   slug: string;
   title: string;
@@ -41,8 +50,8 @@ export type Game = {
   summary: string;
   description: string[];
   keyArt: GameImage & { width: number; height: number };
-  /** Wide atmospheric art with no text in it, for full-bleed bands. */
-  world: GameImage;
+  /** The game's own film, played behind its title on Home, the games list and its page. */
+  film: GameFilm;
   /** The title's logo, trimmed to its visible edges. */
   logo: GameImage & { width: number; height: number };
   /** 1200 x 630 card shown when the game's page is shared. Without it, the key art is used. */
@@ -107,14 +116,19 @@ export const games: Game[] = [
       height: 720,
       alt: "Carrom Crest key art: the game's golden logo under the Great Crest, standing on a desert plain in front of two pyramids.",
     },
-    world: {
-      src: `${CARROM}/world-crest.webp`,
-      alt: "The Great Crest, a golden sunburst with a compass star at its heart, hanging over a snowy range under an aurora.",
+    // The walk through the castle: the first 38 seconds of the game's opening film.
+    film: {
+      wide: "/video/castle-walk-wide.mp4",
+      tall: "/video/castle-walk-tall-720.mp4",
+      tallSmall: "/video/castle-walk-tall-480.mp4",
+      posterWide: `${CARROM}/castle-walk-wide.webp`,
+      posterTall: `${CARROM}/castle-walk-tall.webp`,
     },
+    // The logo from the game's own main menu.
     logo: {
-      src: `${CARROM}/logo.webp`,
-      width: 1389,
-      height: 1000,
+      src: `${CARROM}/logo-cinematic.webp`,
+      width: 1417,
+      height: 938,
       alt: "Carrom Crest logo",
     },
     icon: {
@@ -139,52 +153,52 @@ export const games: Game[] = [
     },
     screens: [
       {
-        src: `${CARROM}/play/wood-1.webp`,
+        src: `${CARROM}/phone/screen-board-ablaze.webp`,
         alt: "A carrom match on a warm wooden board: the striker bursts into flame on a six-shot streak while the aim guide points across the table.",
         caption: "Set the board ablaze",
       },
       {
-        src: `${CARROM}/play/wood-2.webp`,
+        src: `${CARROM}/phone/screen-final-table.webp`,
         alt: "The final table against Oliver on a deep blue board, with a 200k prize and the queen in play.",
         caption: "The Final Table awaits",
       },
       {
-        src: `${CARROM}/play/wood-3.webp`,
+        src: `${CARROM}/phone/screen-every-strike.webp`,
         alt: "A rose-wood carrom board mid-match, with the aim guide lined up on a cut shot.",
         caption: "Master every strike",
       },
       {
-        src: `${CARROM}/play/wood-4.webp`,
+        src: `${CARROM}/phone/screen-your-colours.webp`,
         alt: "A wooden board with a striped frame and a rainbow striker, coins scattered after the break.",
         caption: "Claim your colours",
       },
       {
-        src: `${CARROM}/play/wood-5.webp`,
+        src: `${CARROM}/phone/screen-3d-table.webp`,
         alt: "The 3D view: a light wooden carrom table in perspective on a crimson background.",
         caption: "Rule the 3D table",
       },
       {
-        src: `${CARROM}/play/wood-7.webp`,
+        src: `${CARROM}/phone/screen-your-legend.webp`,
         alt: "A pale golden wooden board with teal frame edges and the aim guide drawn from the striker.",
         caption: "Forge your legend",
       },
       {
-        src: `${CARROM}/keeper-niran.webp`,
+        src: `${CARROM}/phone/screen-keeper-niran.webp`,
         alt: "Story scene: Niran, Keeper of Lanthira, shown as a crimson seal above a river of lanterns, with a line of dialogue.",
         caption: "A Keeper, before the match",
       },
       {
-        src: `${CARROM}/world-tour.webp`,
+        src: `${CARROM}/phone/screen-world-tour.webp`,
         alt: "The World Tour screen: painted cards for each land along the road, with coin and rank information at the top.",
         caption: "The World Tour",
       },
       {
-        src: `${CARROM}/friend-room.webp`,
+        src: `${CARROM}/phone/screen-friend-room.webp`,
         alt: "A friend room with a five-digit code and three players listed, offering to start a three-player match for points.",
         caption: "A same-Wi-Fi room for friends",
       },
       {
-        src: `${CARROM}/player-card.webp`,
+        src: `${CARROM}/phone/screen-player-card.webp`,
         alt: "The player card: a compass emblem with the title Wanderer, the player's name and numbers, and the Journey road leading to a sealed next title.",
         caption: "The player card, and the first step of the Journey",
       },

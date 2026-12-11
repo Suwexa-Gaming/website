@@ -2,9 +2,10 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
+import { Phone } from "@/components/ui/Phone";
 import type { GameImage } from "@/content/games";
 
-/** A horizontal run of portrait screens that bleeds off the edge, with controls for a mouse. */
+/** A horizontal run of phone screens that bleeds off the edge, with controls for a mouse. */
 export function ScreenRail({ screens }: { screens: GameImage[] }) {
   const rail = useRef<HTMLDivElement>(null);
   const [ends, setEnds] = useState({ start: true, end: false });
@@ -37,20 +38,20 @@ export function ScreenRail({ screens }: { screens: GameImage[] }) {
         role="group"
         aria-label="Screens from the game. Scroll sideways to see more."
         onScroll={measure}
-        className="flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-5 [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
+        className="flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-5 overflow-x-auto px-[var(--gutter)] pt-4 pb-10 [scrollbar-width:none] md:gap-8 [&::-webkit-scrollbar]:hidden"
       >
         {screens.map((screen) => (
-          <figure key={screen.src} className="w-[66vw] max-w-[19rem] shrink-0 snap-center md:w-[22vw] md:max-w-[22rem] md:snap-start">
-            <div className="relative aspect-[9/16] overflow-hidden bg-ink-2">
+          <figure key={screen.src} className="w-[60vw] max-w-[17rem] shrink-0 snap-center md:w-[19vw] md:max-w-[19rem] md:snap-start">
+            <Phone>
               <Image
                 src={screen.src}
                 alt={screen.alt}
                 fill
-                sizes="(min-width: 768px) 22vw, 66vw"
+                sizes="(min-width: 768px) 19vw, 60vw"
                 className="object-cover transition-transform duration-[1.2s] ease-cinema hover:scale-[1.025]"
               />
-            </div>
-            {screen.caption ? <figcaption className="mt-3 font-text text-[0.92rem] text-ash">{screen.caption}</figcaption> : null}
+            </Phone>
+            {screen.caption ? <figcaption className="mt-4 text-center font-text text-[0.92rem] text-ash">{screen.caption}</figcaption> : null}
           </figure>
         ))}
       </div>

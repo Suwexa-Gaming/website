@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
+import { GameFilm } from "@/components/game/GameFilm";
 import { Arrow, PageHeader, SectionLabel } from "@/components/ui/primitives";
 import { games, genreSpace, statusLabel } from "@/content/games";
 
@@ -20,14 +20,9 @@ export default function GamesPage() {
       <div className="shell space-y-6">
         {games.map((game) => (
           <Link key={game.slug} href={`/games/${game.slug}`} className="group relative isolate flex min-h-[min(70svh,44rem)] flex-col justify-end overflow-hidden">
-            <Image
-              src={game.world.src}
-              alt={game.world.alt}
-              fill
-              sizes="max(100vw, 150vh)"
-              quality={85}
-              className="-z-10 object-cover object-[72%_center] transition-transform duration-[1.6s] ease-cinema group-hover:scale-[1.03]"
-            />
+            <div className="absolute inset-0 -z-10 transition-transform duration-[1.6s] ease-cinema group-hover:scale-[1.03]">
+              <GameFilm film={game.film} />
+            </div>
             <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
             <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-end md:p-10">
               <div>

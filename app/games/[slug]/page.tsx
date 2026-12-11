@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { GameFilm } from "@/components/game/GameFilm";
 import { Lands } from "@/components/game/Lands";
 import { ScreenRail } from "@/components/game/ScreenRail";
 import { StoreButton } from "@/components/game/StoreButton";
@@ -71,18 +72,17 @@ export default async function GamePage({ params }: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(structured).replace(/</g, "\\u003c") }} />
 
       <header className="relative isolate flex min-h-[min(100svh,64rem)] flex-col justify-end overflow-hidden">
-        <Image src={game.world.src} alt={game.world.alt} fill priority sizes="max(100vw, 214vh)" quality={85} className="settle -z-10 object-cover object-[72%_center]" />
+        <GameFilm film={game.film} />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/50 to-ink/10" />
+        <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/85 via-ink/35 via-45% to-ink/0 lg:block" />
+        <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink to-transparent" />
         <div aria-hidden="true" className="grain -z-10" />
         <div className="shell pt-40 pb-12 md:pb-16">
           <p className="eyebrow rise text-gold">{statusLabel[game.status]}</p>
           <h1 className="rise mt-5" style={{ "--d": "100ms" } as React.CSSProperties}>
-            <Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} priority fetchPriority="high" sizes="(min-width: 768px) 580px, 80vw" className="-ml-[3%] h-auto w-[80vw] max-w-[580px]" />
+            <Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} priority fetchPriority="high" sizes="(min-width: 768px) 460px, 70vw" className="h-auto w-[70vw] max-w-[460px] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]" />
           </h1>
-          <p className="voice rise mt-4 text-3xl text-gold md:text-5xl" style={{ "--d": "200ms" } as React.CSSProperties}>
-            {game.subtitle}
-          </p>
-          <div className="rise mt-8 flex flex-wrap gap-3" style={{ "--d": "300ms" } as React.CSSProperties}>
+          <div className="rise mt-10 flex flex-wrap gap-3" style={{ "--d": "200ms" } as React.CSSProperties}>
             {game.trailer ? (
               <a href="#trailer" className="btn btn-primary">
                 Watch the trailer <Arrow />

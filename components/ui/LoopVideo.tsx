@@ -32,16 +32,20 @@ export function LoopVideo({ src, srcSmall, poster, sizes = "100vw", className = 
     const small = connection?.effectiveType === "3g" || window.matchMedia("(max-width: 900px)").matches;
 
     let loaded = false;
+    let visible = false;
     const near = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting || loaded) return;
         loaded = true;
         element.src = small ? srcSmall : src;
+        // Arriving straight on it (a link or a jump) can see it before it has a source.
+        if (visible) element.play().catch(() => {});
         near.disconnect();
       },
       { rootMargin: "600px 0px" },
     );
     const seen = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
       if (entry.isIntersecting) element.play().catch(() => {});
       else element.pause();
     });
