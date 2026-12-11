@@ -1,5 +1,8 @@
 import Image from "next/image";
+import { BoardStrip } from "@/components/game/BoardStrip";
 import { StrikeTable } from "@/components/game/StrikeTable";
+import { LoopVideo } from "@/components/ui/LoopVideo";
+import { Phone } from "@/components/ui/Phone";
 import { SectionLabel } from "@/components/ui/primitives";
 
 function Discipline({ index, title, children }: { index: string; title: string; children: React.ReactNode }) {
@@ -17,6 +20,26 @@ const RULES = [
   { step: "Cover on the next strike", note: "Sink one of your own to claim her." },
   { step: "Miss, and she returns", note: "Back to the centre. The table remembers." },
 ];
+
+/* Boards from the game's store (names from the game's cosmetics.gd), each on a screen from the game.
+   The first six are cut from the Play listing pictures with their captions left off. */
+const PHONE = "/images/carrom-crest/phone";
+const BOARDS = [
+  ["Sandalwood Palace", "sandalwood-palace", "the Sandalwood Palace board"],
+  ["Turquoise Lagoon", "turquoise-lagoon", "the Turquoise Lagoon board"],
+  ["Arctic Frost", "arctic-frost", "the Arctic Frost board"],
+  ["Sakura", "sakura", "the Sakura board"],
+  ["Aqua Prism", "aqua-prism", "the Aqua Prism glass board, on the 3D table"],
+  ["Mint Maple", "mint-maple", "the Mint Maple board"],
+  ["Fire Opal", "fire-opal", "the Fire Opal glass board"],
+  ["Olive Grove", "olive-grove", "the Olive Grove board"],
+  ["Saffron Paisley", "saffron-paisley", "the Saffron Paisley board"],
+  ["Pharaoh Gold", "pharaoh-gold", "the Pharaoh Gold board, on the 3D table"],
+].map(([name, file, what]) => ({
+  name,
+  src: `${PHONE}/board-${file}.webp`,
+  alt: `Carrom Crest on a phone: a match on ${what}.`,
+}));
 
 export function Showcase() {
   return (
@@ -85,43 +108,73 @@ export function Showcase() {
           </ol>
         </div>
 
-        {/* Mobile gaming and user experience: the phone in the hand. */}
-        <div className="grid gap-8 md:grid-cols-12 md:gap-6">
-          <div className="md:col-span-5">
+        {/* Mobile gaming: the game on a phone, held up in front of one of its own lands. The scene runs
+            edge to edge and fades into the page; the words keep the same left line as the others. */}
+        <div className="phone-stage relative isolate md:h-[clamp(36rem,48vw,52rem)]">
+          <div className="relative z-10 pb-6 md:absolute md:inset-y-0 md:left-0 md:flex md:w-[44%] md:items-center md:pb-0">
             <Discipline index="D" title="Mobile gaming">
               The phone is a serious place to play. Carrom Crest needs no account. Friends join one table with a six-digit
               code from anywhere, or over a shared Wi-Fi with no internet at all.
             </Discipline>
-            <div className="mt-16 md:mt-28">
-              <Discipline index="E" title="User experience">
-                Every shot begins with a question: where will this go? The compass guide answers it, then gets out of the
-                way. Turn it off when you no longer need it.
-              </Discipline>
+          </div>
+          <div
+            className="relative left-1/2 aspect-[4/5] w-screen -translate-x-1/2 overflow-clip sm:aspect-[16/9] md:absolute md:inset-y-0 md:aspect-auto"
+            data-reveal="scene"
+          >
+            <div className="scene-media absolute inset-0 -z-10 overflow-clip">
+              <Image
+                src="/images/carrom-crest/phone/ysmeera-stage-tall.webp"
+                alt=""
+                fill
+                sizes="100vw"
+                className="ken-burns object-cover sm:hidden"
+              />
+              <Image
+                src="/images/carrom-crest/phone/ysmeera-stage-wide.webp"
+                alt=""
+                fill
+                sizes="100vw"
+                className="ken-burns hidden object-cover object-[62%_center] sm:block"
+              />
+              <div className="absolute inset-0 hidden bg-gradient-to-r from-ink via-ink/80 via-35% to-transparent to-60% md:block" />
+              <div className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-ink to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-ink via-ink/60 to-transparent" />
+              <div aria-hidden="true" className="grain" />
+            </div>
+            <div
+              className="absolute left-1/2 top-1/2 w-[44%] -translate-x-1/2 -translate-y-1/2 sm:w-[24%] md:left-[70%] md:w-[clamp(11rem,18%,17rem)]"
+              style={{ "--glow": "rgb(222 104 178 / 0.55)" } as React.CSSProperties}
+            >
+              <div aria-hidden="true" className="phone-glow" />
+              <div className="phone-pose">
+                <Phone label="Carrom Crest playing on a phone: a match on Ysmeera's 3D table, held up in front of the Ysmeera camp at dusk.">
+                  <LoopVideo
+                    src="/video/phone/ysmeera-match-720.mp4"
+                    srcSmall="/video/phone/ysmeera-match-540.mp4"
+                    poster="/images/carrom-crest/phone/ysmeera-match.webp"
+                    sizes="(min-width: 768px) 17rem, 45vw"
+                  />
+                </Phone>
+              </div>
+            </div>
+            <div className="absolute inset-x-0 bottom-0">
+              <div className="shell flex justify-end pb-4 md:pb-8">
+                <p className="eyebrow text-[0.56rem] text-bone/60 md:text-[0.6rem]">
+                  Ysmeera <span className="text-gold">·</span> a match recorded in the game
+                </p>
+              </div>
             </div>
           </div>
-          <div className="grid grid-cols-2 gap-4 md:col-span-6 md:col-start-7 md:gap-6">
-            <figure className="relative aspect-[9/16] overflow-hidden bg-ink-2" data-reveal="image">
-              <Image
-                src="/images/carrom-crest/play/wood-1.webp"
-                alt="Carrom Crest on a phone: a wooden board with a blazing striker and the aim guide showing."
-                fill
-                sizes="(min-width: 768px) 25vw, 50vw"
-                className="object-cover"
-              />
-            </figure>
-            <figure
-              className="relative mt-12 aspect-[9/16] overflow-hidden bg-ink-2 md:mt-24"
-              data-reveal="image"
-              style={{ "--reveal-delay": "120ms" } as React.CSSProperties}
-            >
-              <Image
-                src="/images/carrom-crest/friend-room.webp"
-                alt="Carrom Crest on a phone: a friend room with its five-digit code and three players."
-                fill
-                sizes="(min-width: 768px) 25vw, 50vw"
-                className="object-cover"
-              />
-            </figure>
+        </div>
+
+        {/* User experience: the boards in play, one phone each, sliding past. */}
+        <div>
+          <Discipline index="E" title="User experience">
+            Every shot begins with a question: where will this go? The compass guide answers it, then gets out of the way.
+            Turn it off when you no longer need it.
+          </Discipline>
+          <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2 md:mt-16" data-reveal>
+            <BoardStrip boards={BOARDS} label="Ten boards from the game's store, as they look in play" />
           </div>
         </div>
 

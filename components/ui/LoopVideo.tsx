@@ -10,6 +10,8 @@ type Props = {
   srcSmall: string;
   /** The still shown first, and the only thing shown with reduced motion or on a very slow connection. */
   poster: string;
+  /** How wide the poster shows, for picking its size. Full width unless given. */
+  sizes?: string;
   className?: string;
 };
 
@@ -17,7 +19,7 @@ type Props = {
  * A silent background loop that loads only when it comes near the screen, plays only while it can
  * be seen, and never plays for visitors who ask for reduced motion.
  */
-export function LoopVideo({ src, srcSmall, poster, className = "" }: Props) {
+export function LoopVideo({ src, srcSmall, poster, sizes = "100vw", className = "" }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -53,7 +55,7 @@ export function LoopVideo({ src, srcSmall, poster, className = "" }: Props) {
 
   return (
     <>
-      <Image src={poster} alt="" fill sizes="100vw" className={`object-cover ${className}`} />
+      <Image src={poster} alt="" fill sizes={sizes} className={`object-cover ${className}`} />
       <video
         ref={video}
         muted
