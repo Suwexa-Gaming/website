@@ -22,12 +22,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const game = getGame((await params).slug);
   if (!game) return {};
   const path = `/games/${game.slug}`;
+  const image = game.share
+    ? { url: game.share.src, width: 1200, height: 630, alt: game.share.alt }
+    : { url: game.keyArt.src, width: game.keyArt.width, height: game.keyArt.height, alt: game.keyArt.alt };
   return {
     title: game.title,
     description: game.summary,
     alternates: { canonical: path },
-    openGraph: { title: `${game.title} | ${site.name}`, description: game.summary, url: path, images: [game.keyArt.src] },
-    twitter: { card: "summary_large_image", title: `${game.title} | ${site.name}`, description: game.summary, images: [game.keyArt.src] },
+    openGraph: { title: `${game.title} | ${site.name}`, description: game.summary, url: path, images: [image] },
+    twitter: { card: "summary_large_image", title: `${game.title} | ${site.name}`, description: game.summary, images: [image] },
   };
 }
 

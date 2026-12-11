@@ -45,6 +45,8 @@ export type Game = {
   world: GameImage;
   /** The title's logo, trimmed to its visible edges. */
   logo: GameImage & { width: number; height: number };
+  /** 1200 x 630 card shown when the game's page is shared. Without it, the key art is used. */
+  share?: GameImage;
   trailer?: GameTrailer;
   /** Portrait 1080 x 1920 captures taken from the game. */
   screens: GameImage[];
@@ -112,6 +114,10 @@ export const games: Game[] = [
       width: 1389,
       height: 1000,
       alt: "Carrom Crest logo",
+    },
+    share: {
+      src: `${CARROM}/share-card.jpg`,
+      alt: "Carrom Crest, The Shattered Crest, available now on Google Play: the game's logo beside the castle from the game's opening, its golden sunburst doors parting onto a great hall with chandeliers and a red-carpeted stair. Suwexa Gaming.",
     },
     trailer: {
       full1080: "/video/carrom-crest-film-1080.mp4",
