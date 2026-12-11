@@ -260,9 +260,24 @@ export function StrikeTable() {
     [advance],
   );
 
+  // The first drawing creates the canvas's GPU surface, which is slow on a phone. The sketch sits far
+  // down the page, so it waits until it is close to the screen instead of costing the page's load.
   useEffect(() => {
-    paint();
-    return () => cancelAnimationFrame(frame.current);
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        near.disconnect();
+        paint();
+      },
+      { rootMargin: "400px 0px" },
+    );
+    near.observe(canvas);
+    return () => {
+      near.disconnect();
+      cancelAnimationFrame(frame.current);
+    };
   }, [paint]);
 
   const reset = () => {

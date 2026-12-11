@@ -12,7 +12,8 @@ export function RevealObserver() {
   const pathname = usePathname();
 
   useEffect(() => {
-    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown])");
+    // Stills with the slow zoom are marked too, for browsers without scroll timelines (globals.css).
+    const targets = document.querySelectorAll<HTMLElement>("[data-reveal]:not([data-shown]), .ken-burns:not([data-shown])");
     if (!("IntersectionObserver" in window)) {
       targets.forEach((el) => (el.dataset.shown = "true"));
       return;

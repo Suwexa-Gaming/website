@@ -1,0 +1,70 @@
+"use client";
+
+import Image from "next/image";
+import { useEffect, useRef, useState } from "react";
+
+type Props = {
+  /** The full-size loop, for wide screens on a good connection. */
+  src: string;
+  /** A lighter loop, for phones and slower connections. */
+  srcSmall: string;
+  /** The still shown first, and the only thing shown with reduced motion or on a very slow connection. */
+  poster: string;
+  className?: string;
+};
+
+/**
+ * A silent background loop that loads only when it comes near the screen, plays only while it can
+ * be seen, and never plays for visitors who ask for reduced motion.
+ */
+export function LoopVideo({ src, srcSmall, poster, className = "" }: Props) {
+  const video = useRef<HTMLVideoElement>(null);
+  const [playing, setPlaying] = useState(false);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
+    if (connection?.saveData || /(^|-)2g$/.test(connection?.effectiveType ?? "")) return;
+    const small = connection?.effectiveType === "3g" || window.matchMedia("(max-width: 900px)").matches;
+
+    let loaded = false;
+    const near = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || loaded) return;
+        loaded = true;
+        element.src = small ? srcSmall : src;
+        near.disconnect();
+      },
+      { rootMargin: "600px 0px" },
+    );
+    const seen = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) element.play().catch(() => {});
+      else element.pause();
+    });
+    near.observe(element);
+    seen.observe(element);
+    return () => {
+      near.disconnect();
+      seen.disconnect();
+    };
+  }, [src, srcSmall]);
+
+  return (
+    <>
+      <Image src={poster} alt="" fill sizes="100vw" className={`object-cover ${className}`} />
+      <video
+        ref={video}
+        muted
+        loop
+        playsInline
+        preload="none"
+        aria-hidden="true"
+        tabIndex={-1}
+        onPlaying={() => setPlaying(true)}
+        className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${playing ? "opacity-100" : "opacity-0"} ${className}`}
+      />
+    </>
+  );
+}

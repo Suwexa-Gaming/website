@@ -4,7 +4,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Mark, Wordmark } from "@/components/brand/Wordmark";
 import { Arrow } from "@/components/ui/primitives";
 import { games, statusLabel } from "@/content/games";
 import { navigation } from "@/content/site";
@@ -49,9 +48,18 @@ export function Header() {
         }`}
       >
         <div className="shell flex h-[4.5rem] items-center justify-between md:h-20">
-          <Link href="/" aria-label="Suwexa Gaming, home" className="group relative z-10 flex items-center gap-3">
-            <Mark className="h-7 w-7 transition-transform duration-500 ease-cinema group-hover:-translate-y-0.5" />
-            <Wordmark className="h-[0.95rem] w-auto text-bone" title="Suwexa" />
+          <Link href="/" aria-label="Suwexa Gaming, home" className="group relative z-10 flex items-center">
+            {/* Drawn at three times its size for sharp screens, so it is served as it is. The S is
+                34 px and the letters 15 px tall on desktop; on phones the whole logo is a little smaller. */}
+            <Image
+              src="/images/brand/suwexa-logo-3d-header.webp"
+              alt="Suwexa Gaming"
+              width={176}
+              height={36}
+              unoptimized
+              loading="eager"
+              className="h-[30px] w-auto transition-transform duration-500 ease-cinema group-hover:-translate-y-0.5 md:h-9"
+            />
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-9 lg:flex">

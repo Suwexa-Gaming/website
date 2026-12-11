@@ -11,7 +11,7 @@ export function Arrow({ className = "" }: { className?: string }) {
 /** Section opener: a slash, an index and a label on one hairline. */
 export function SectionLabel({ index, children }: { index?: string; children: ReactNode }) {
   return (
-    <div className="flex items-center gap-4 border-t border-line pt-5" data-reveal>
+    <div className="label-sweep flex items-center gap-4 border-t border-line pt-5" data-reveal>
       <span aria-hidden="true" className="block h-3 w-[7px] -skew-x-[28deg] bg-gold" />
       {index ? <span className="eyebrow text-ash">{index}</span> : null}
       <span className="eyebrow text-bone">{children}</span>

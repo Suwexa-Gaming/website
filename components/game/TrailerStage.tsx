@@ -61,7 +61,9 @@ export function TrailerStage({ title, trailer }: { title: string; trailer: GameT
       <a
         href={trailer.full1080}
         onClick={openTheatre}
-        aria-label={`Play the ${title} trailer with sound, ${trailer.duration}`}
+        // Spoken name follows the words on screen, so voice control ("click official trailer") finds it.
+        // The spaces between the caption's blocks below keep those words apart for tools that read them.
+        aria-label={`Official trailer, ${title}, ${trailer.duration}, sound on`}
         className="group block"
       >
         <span
@@ -90,20 +92,20 @@ export function TrailerStage({ title, trailer }: { title: string; trailer: GameT
         />
         <span className="absolute inset-0 bg-ink/10 transition-opacity md:bg-transparent md:bg-gradient-to-t md:from-ink/90 md:via-ink/5 md:to-ink/20 duration-700 group-hover:opacity-60" />
 
-        <span className="absolute inset-0 flex items-center justify-center">
-          <span className="cut-br flex h-12 w-16 items-center justify-center bg-gold [--cut:10px] md:[--cut:14px] text-ink transition-all duration-500 ease-cinema group-hover:scale-110 group-hover:bg-bone md:h-24 md:w-32">
-            <svg viewBox="0 0 24 24" className="ml-0.5 h-5 w-5 md:ml-1 md:h-8 md:w-8" fill="currentColor" aria-hidden="true">
-              <path d="M6 3l15 9-15 9V3z" />
-            </svg>
-          </span>
+        {/* The play mark sits in the corner, so the poster's own title stays clear. */}
+        <span className="absolute bottom-3 left-3 md:hidden">
+          <PlayMark />
         </span>
 
         {/* Over the film on larger screens. */}
         <span className="absolute inset-x-0 bottom-0 hidden items-end justify-between gap-4 p-8 md:flex">
-          <span>
-            <span className="eyebrow block text-gold">Official trailer</span>
-            <span className="display mt-2 block text-4xl">{title}</span>
-          </span>
+          <span className="flex items-end gap-6">
+            <PlayMark />
+            <span>
+              <span className="eyebrow block text-gold">Official trailer</span>{" "}
+              <span className="display mt-2 block text-4xl">{title}</span>
+            </span>
+          </span>{" "}
           <span className="eyebrow shrink-0 text-bone/80">{trailer.duration} · Sound on</span>
         </span>
         </span>
@@ -111,9 +113,9 @@ export function TrailerStage({ title, trailer }: { title: string; trailer: GameT
         {/* Below the film on phones, where it would cover the picture. */}
         <span className="mt-4 flex items-start justify-between gap-4 md:hidden">
           <span>
-            <span className="eyebrow block text-[0.62rem] text-gold">Official trailer</span>
+            <span className="eyebrow block text-[0.62rem] text-gold">Official trailer</span>{" "}
             <span className="display mt-1.5 block text-2xl">{title}</span>
-          </span>
+          </span>{" "}
           <span className="eyebrow shrink-0 text-[0.62rem] text-bone/80">{trailer.duration} · Sound on</span>
         </span>
       </a>
@@ -150,5 +152,15 @@ export function TrailerStage({ title, trailer }: { title: string; trailer: GameT
         </button>
       </dialog>
     </div>
+  );
+}
+
+function PlayMark() {
+  return (
+    <span className="cut-br flex h-11 w-14 items-center justify-center bg-gold [--cut:9px] md:[--cut:12px] text-ink transition-all duration-500 ease-cinema group-hover:scale-110 group-hover:bg-bone md:h-[4.5rem] md:w-24">
+      <svg viewBox="0 0 24 24" className="ml-0.5 h-4 w-4 md:ml-1 md:h-7 md:w-7" fill="currentColor" aria-hidden="true">
+        <path d="M6 3l15 9-15 9V3z" />
+      </svg>
+    </span>
   );
 }

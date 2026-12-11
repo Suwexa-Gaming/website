@@ -13,14 +13,18 @@ export function StudioIntro() {
       </h2>
 
       <div className="mt-16 grid gap-10 md:mt-24 lg:grid-cols-12 lg:gap-6">
-        <figure className="cut-br relative aspect-[16/11] overflow-hidden lg:col-span-7" data-reveal="image">
+        <figure className="cut-br relative aspect-video self-end overflow-clip lg:col-span-7" data-reveal="image">
           <Image
-            src="/images/studio/fracture.webp"
-            alt="Close view of the monolith's fracture: black slabs edged in gold, with light spilling between them."
+            src="/images/studio/suwexa-table.webp"
+            alt="A walnut games table with the Suwexa S and name inlaid in the wood, carrom coins, a die and two game chips. A studio render."
             fill
             sizes="(min-width: 1024px) 58vw, 100vw"
-            className="parallax object-cover"
+            className="ken-burns object-cover"
           />
+          {/* The table is a studio render, not gameplay, and says so. */}
+          <figcaption className="eyebrow absolute bottom-3 left-4 text-[0.6rem] text-bone/70 md:bottom-4 md:left-5">
+            Studio render
+          </figcaption>
         </figure>
 
         <div className="flex flex-col justify-end lg:col-span-4 lg:col-start-9" data-reveal>

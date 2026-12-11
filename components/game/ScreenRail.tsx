@@ -39,7 +39,7 @@ export function ScreenRail({ screens }: { screens: GameImage[] }) {
         onScroll={measure}
         className="flex snap-x snap-mandatory scroll-px-[var(--gutter)] gap-4 overflow-x-auto px-[var(--gutter)] pb-5 [scrollbar-width:none] md:gap-6 [&::-webkit-scrollbar]:hidden"
       >
-        {screens.map((screen, index) => (
+        {screens.map((screen) => (
           <figure key={screen.src} className="w-[66vw] max-w-[19rem] shrink-0 snap-center md:w-[22vw] md:max-w-[22rem] md:snap-start">
             <div className="relative aspect-[9/16] overflow-hidden bg-ink-2">
               <Image
@@ -47,7 +47,6 @@ export function ScreenRail({ screens }: { screens: GameImage[] }) {
                 alt={screen.alt}
                 fill
                 sizes="(min-width: 768px) 22vw, 66vw"
-                loading={index < 4 ? "eager" : "lazy"}
                 className="object-cover transition-transform duration-[1.2s] ease-cinema hover:scale-[1.025]"
               />
             </div>

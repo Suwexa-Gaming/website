@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Arrow, SectionLabel } from "@/components/ui/primitives";
 import { articles, formatDate, type Article } from "@/content/news";
 
-export function ArticleCard({ article, large = false }: { article: Article; large?: boolean }) {
+/** `priority` is for a card on the first screen, where its picture is the biggest thing to load. */
+export function ArticleCard({ article, large = false, priority = false }: { article: Article; large?: boolean; priority?: boolean }) {
   return (
     <article className="group" data-reveal>
       <Link href={`/news/${article.slug}`} className="block">
@@ -13,6 +14,7 @@ export function ArticleCard({ article, large = false }: { article: Article; larg
               src={article.image.src}
               alt={article.image.alt}
               fill
+              priority={priority}
               sizes={large ? "(min-width: 768px) 58vw, 100vw" : "(min-width: 768px) 38vw, 100vw"}
               className="object-cover transition-transform duration-[1.4s] ease-cinema group-hover:scale-[1.03]"
             />

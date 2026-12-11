@@ -13,6 +13,14 @@ export function HeroMotion() {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
+  // The first scroll starts the hero's scroll-linked recede (see globals.css).
+  useEffect(() => {
+    const mark = () => document.documentElement.setAttribute("data-scrolled", "");
+    if (window.scrollY > 0) mark();
+    else window.addEventListener("scroll", mark, { once: true, passive: true });
+    return () => window.removeEventListener("scroll", mark);
+  }, []);
+
   useEffect(() => {
     const element = video.current;
     const connection = (navigator as Navigator & { connection?: { saveData?: boolean; effectiveType?: string } }).connection;
@@ -25,7 +33,7 @@ export function HeroMotion() {
     let visible = false;
     const load = () => {
       setPlaying(false);
-      element.src = shape.matches ? "/video/hero-wide.mp4" : "/video/hero-tall.mp4";
+      element.src = shape.matches ? "/video/hero-seravane-wide.mp4" : "/video/hero-seravane-tall.mp4";
       if (visible) element.play().catch(() => {});
     };
     // The still is what visitors see first, so the loop waits until the page has settled.
@@ -58,7 +66,7 @@ export function HeroMotion() {
       aria-hidden="true"
       tabIndex={-1}
       onPlaying={() => setPlaying(true)}
-      className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-[1500ms] art-wide:object-[100%_50%] ${
+      className={`absolute inset-0 h-full w-full object-cover object-top transition-opacity duration-[1500ms] art-wide:object-center ${
         playing ? "opacity-100" : "opacity-0"
       }`}
     />

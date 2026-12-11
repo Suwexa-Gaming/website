@@ -23,7 +23,7 @@ const FACTS = [
 const DOWNLOADS = [
   { label: "Studio mark", detail: "SVG", href: "/brand/suwexa-mark.svg" },
   { label: "Wordmark", detail: "SVG", href: "/brand/suwexa-wordmark.svg" },
-  { label: "Studio key art", detail: "WebP", href: "/images/studio/hero-wide.webp" },
+  { label: "Carrom Crest key art: the wooden board", detail: "WebP, 2560 × 1440", href: "/images/carrom-crest/board-hero-wide.webp" },
   { label: "Carrom Crest key art", detail: "WebP", href: "/images/carrom-crest/key-art-film.webp" },
   { label: "Carrom Crest trailer", detail: "MP4, 1080p", href: "/video/carrom-crest-film-1080.mp4" },
 ];
@@ -38,9 +38,10 @@ export default function StudioPage() {
 
       <figure className="relative aspect-[12/5] min-h-64 w-full overflow-hidden">
         <Image
-          src="/images/studio/ridge.webp"
-          alt="A dark mountain ridge at last light, with a fractured monolith standing on the plain before it."
+          src="/images/carrom-crest/lands/ysmeera-band.webp"
+          alt="Ysmeera, the Camp of Mirrors, one of the 21 lands in Carrom Crest: tents and lanterns at dusk before a line of mirrored towers."
           fill
+          priority
           sizes="100vw"
           className="object-cover"
         />

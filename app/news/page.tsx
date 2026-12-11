@@ -19,7 +19,7 @@ export default function NewsPage() {
       <div className="shell pb-[var(--section)]">
         <div className="grid gap-14 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-8">
-            <ArticleCard article={lead} large />
+            <ArticleCard article={lead} large priority />
           </div>
           <div className="space-y-14 md:col-span-4">
             {rest.map((article) => (

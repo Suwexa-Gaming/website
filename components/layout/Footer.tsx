@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Wordmark } from "@/components/brand/Wordmark";
 import { navigation, site } from "@/content/site";
@@ -7,9 +8,19 @@ export function Footer() {
     <footer className="border-t border-line bg-ink">
       <div className="shell pt-20 pb-10 md:pt-28">
         <div className="grid gap-14 md:grid-cols-12">
-          <p className="voice text-3xl text-bone md:col-span-6 md:text-[2.6rem]">
-            An independent game studio. <em className="text-ash">We build worlds worth playing.</em>
-          </p>
+          <div className="md:col-span-6">
+            <Image
+              src="/images/brand/suwexa-logo-3d-gaming.webp"
+              alt="Suwexa Gaming"
+              width={2084}
+              height={534}
+              sizes="(min-width: 768px) 400px, 300px"
+              className="h-auto w-[300px] max-w-full md:w-[400px]"
+            />
+            <p className="voice mt-10 text-3xl text-bone md:mt-12 md:text-[2.6rem]">
+              An independent game studio. <em className="text-ash">We build worlds worth playing.</em>
+            </p>
+          </div>
           <nav aria-label="Footer" className="md:col-span-3 md:col-start-8">
             <p className="eyebrow text-ash">Explore</p>
             <ul className="mt-4 space-y-1.5">

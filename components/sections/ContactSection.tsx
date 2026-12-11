@@ -10,7 +10,7 @@ export function ContactSection({ asPage = false }: { asPage?: boolean }) {
 
   return (
     <section aria-labelledby="contact-title" className="relative isolate overflow-hidden">
-      <Image src="/images/studio/ridge.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-[60%_bottom] opacity-55" />
+      <Image src="/images/carrom-crest/lands/solmira-band.webp" alt="" fill sizes="100vw" className="-z-10 object-cover object-[60%_bottom] opacity-55" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-ink via-ink/80 to-ink/40" />
       <div className={`shell grid grid-cols-[minmax(0,1fr)] gap-14 pb-[var(--section)] lg:grid-cols-12 lg:gap-6 ${asPage ? "pt-36 md:pt-48" : "pt-[var(--section)]"}`}>
         <div className="lg:col-span-6">

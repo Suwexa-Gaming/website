@@ -48,8 +48,22 @@ export type Game = {
   trailer?: GameTrailer;
   /** Portrait 1080 x 1920 captures taken from the game. */
   screens: GameImage[];
-  lands?: { name: string; src: string; alt: string }[];
-  features: { title: string; items: string[] }[];
+  /** A few of the game's places, shown large. Region, place and line are the game's own words. */
+  lands?: { name: string; region?: string; place?: string; line?: string; src: string; alt: string }[];
+  /**
+   * Board footage from the game. The reel is one camera orbit with the board changing under it every
+   * `slot` seconds; `boards` lists them in the reel's order, with a still of each.
+   */
+  tables?: {
+    reel: { src: string; srcSmall: string; poster: string; slot: number };
+    boards: { name: string; frame: string; poster: string }[];
+  };
+  /** Feature groups; a group may show a strike recorded in the game beside its words. */
+  features: {
+    title: string;
+    items: string[];
+    strike?: { src: string; srcSmall: string; poster: string; board: string; alt: string };
+  }[];
   facts: { label: string; value: string }[];
   store: {
     name: string;
@@ -163,11 +177,58 @@ export const games: Game[] = [
         caption: "The player card, and the first step of the Journey",
       },
     ],
+    // The four strongest lands. The first (Seravane) and last (Ankareth) are shown across the whole screen, the middle two side by side.
+    // Each picture is a camera-style window cut from the land's 360-degree panorama in the game.
+    // The Lanthira, Orumeth, Aelmira and Nalithe pictures, and the older seravane.webp, stay in the lands folder, unused.
+    // Five boards recorded in the game: one orbit, two turns round, 9.6 s per board (work/website/boards).
+    tables: {
+      reel: {
+        src: "/video/boards/board-reel-1600.mp4",
+        srcSmall: "/video/boards/board-reel-720.mp4",
+        poster: `${CARROM}/boards/board-reel.webp`,
+        slot: 9.6,
+      },
+      boards: [
+        { name: "Pharaoh Gold", frame: "Black Ebony", poster: `${CARROM}/boards/pharaoh-gold-orbit.webp` },
+        { name: "Turquoise Lagoon", frame: "Teal & Gold", poster: `${CARROM}/boards/turquoise-lagoon-orbit.webp` },
+        { name: "Sakura", frame: "Rose Gold", poster: `${CARROM}/boards/sakura-orbit.webp` },
+        { name: "Mint Maple", frame: "Emerald Lacquer", poster: `${CARROM}/boards/mint-maple-orbit.webp` },
+        { name: "Olive Grove", frame: "Gold Leaf", poster: `${CARROM}/boards/olive-grove-orbit.webp` },
+      ],
+    },
     lands: [
-      { name: "Lanthira", src: `${CARROM}/lands/lanthira.webp`, alt: "Lanthira: a night city of dark towers above a river filled with small lights." },
-      { name: "Orumeth", src: `${CARROM}/lands/orumeth.webp`, alt: "Orumeth: small roofs among jagged snow-capped peaks at dusk, above a sea of cloud." },
-      { name: "Aelmira", src: `${CARROM}/lands/aelmira.webp`, alt: "Aelmira: tall palms on a shore at sunset, with a calm sea behind them." },
-      { name: "Nalithe", src: `${CARROM}/lands/nalithe.webp`, alt: "Nalithe: a white hilltop town on a green island above clear blue water." },
+      {
+        name: "Seravane",
+        region: "The Sapphire Coast",
+        place: "The Long Sea Wall",
+        line: "Where the last light lingers on the water.",
+        src: `${CARROM}/lands/seravane-view.webp`,
+        alt: "Seravane, the Long Sea Wall: a stone sea wall with a tall gate and small towers across still water at sunset, seen from a cobbled shore.",
+      },
+      {
+        name: "Ysmeera",
+        region: "The Glass Sands",
+        place: "The Camp of Mirrors",
+        line: "Where no two travellers see the same city.",
+        src: `${CARROM}/lands/ysmeera-view.webp`,
+        alt: "Ysmeera, the Camp of Mirrors: tents, rugs and lanterns on the sand at dusk, before a line of mirrored towers.",
+      },
+      {
+        name: "Solmira",
+        region: "The Wild Edge",
+        place: "The Bay of Drums",
+        line: "Where the whole city once danced on the shore.",
+        src: `${CARROM}/lands/solmira-view.webp`,
+        alt: "Solmira, the Bay of Drums: drums on a beach between palm trees, with green hills and tall rocks across the bay.",
+      },
+      {
+        name: "Ankareth",
+        region: "The Old Kingdoms",
+        place: "The Plain of Patient Stones",
+        line: "Where the law is older than the stones that keep it.",
+        src: `${CARROM}/lands/ankareth-view.webp`,
+        alt: "Ankareth, the Plain of Patient Stones: three pyramids and an obelisk on a cracked desert plain under a bright sky.",
+      },
     ],
     features: [
       {
@@ -177,6 +238,13 @@ export const games: Game[] = [
           "Slingshot aiming with an optional compass guide and power meter",
           "The 2D board as the standard table, with 3D tables and 3D worlds one tap away",
         ],
+        strike: {
+          src: "/video/strikes/turquoise-lagoon-strike-1080.mp4",
+          srcSmall: "/video/strikes/turquoise-lagoon-strike-720.mp4",
+          poster: `${CARROM}/strikes/turquoise-lagoon-strike.webp`,
+          board: "Turquoise Lagoon",
+          alt: "A full-power strike breaks the centre cluster on the Turquoise Lagoon board, and the coins scatter across the table.",
+        },
       },
       {
         title: "Play your way",
@@ -185,6 +253,13 @@ export const games: Game[] = [
           "Pass and play with 2 or 4 players on one phone",
           "Carrom, Pro Rules, Freestyle and Disc Pool, with boards, strikers and coin designs in the store",
         ],
+        strike: {
+          src: "/video/strikes/sakura-strike-1080.mp4",
+          srcSmall: "/video/strikes/sakura-strike-720.mp4",
+          poster: `${CARROM}/strikes/sakura-strike.webp`,
+          board: "Sakura",
+          alt: "A full-power strike breaks the centre cluster on the Sakura board, then the other player takes a turn.",
+        },
       },
       {
         title: "Play with friends",

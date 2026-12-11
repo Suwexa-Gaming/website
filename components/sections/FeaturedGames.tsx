@@ -16,17 +16,18 @@ export function FeaturedGames() {
       </div>
 
       {/* The title takes over the screen: its own art, its own atmosphere. */}
-      <div className="relative isolate mt-10 flex min-h-[min(86svh,58rem)] flex-col justify-end overflow-hidden md:mt-14">
+      <div className="relative isolate mt-10 flex min-h-[min(86svh,58rem)] flex-col justify-end overflow-clip md:mt-14">
         <Image
           src={game.world.src}
           alt={game.world.alt}
           fill
           sizes="max(100vw, 185vh)"
           quality={85}
-          className="parallax -z-10 object-cover object-[72%_center]"
+          className="ken-burns -z-10 object-cover object-[72%_center]"
         />
         <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/55 to-ink/10" />
         <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-ink to-transparent" />
+        <div aria-hidden="true" className="grain -z-10" />
 
         <div className="shell pt-40 pb-12 md:pb-16">
           <p className="eyebrow text-gold">{statusLabel[game.status]}</p>

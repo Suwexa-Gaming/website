@@ -32,13 +32,13 @@ export function Showcase() {
       <div className="mt-20 space-y-24 md:mt-32 md:space-y-40">
         {/* Game design: the plan view of the world in our key art. */}
         <div className="grid items-end gap-8 md:grid-cols-12 md:gap-6">
-          <figure className="cut-br relative aspect-[10/7] overflow-hidden md:col-span-8" data-reveal="image">
+          <figure className="cut-br relative aspect-[10/7] overflow-clip md:col-span-8" data-reveal="image">
             <Image
               src="/images/studio/survey.webp"
               alt="A survey sheet of invented terrain: fine contour lines, with gold index contours and a light grid over black."
               fill
               sizes="(min-width: 768px) 66vw, 100vw"
-              className="parallax object-cover"
+              className="ken-burns object-cover"
             />
           </figure>
           <div className="md:col-span-4">
@@ -125,15 +125,15 @@ export function Showcase() {
           </div>
         </div>
 
-        {/* Game technology: the key art with its lighting stripped away. */}
-        <div className="relative isolate overflow-hidden">
+        {/* Game technology: a real board, mid-shot. */}
+        <div className="relative isolate overflow-clip">
           <figure className="relative aspect-[4/5] sm:aspect-[16/10] md:aspect-[21/10]" data-reveal="image">
             <Image
-              src="/images/studio/wire.webp"
-              alt="The monolith scene as an engineering view: gold edge lines and scan lines on black, over a wire grid of terrain."
+              src="/images/carrom-crest/board-blaze-wide.webp"
+              alt="A Carrom Crest board mid-shot: the striker blazes after a strong hit, with red and blue coins spread across the wood."
               fill
               sizes="100vw"
-              className="parallax object-cover object-[60%_center]"
+              className="ken-burns object-cover object-[75%_center]"
             />
           </figure>
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent pt-32">

@@ -17,23 +17,18 @@ export const navigation = [
   { href: "/contact", label: "Contact" },
 ] as const;
 
-export const principles = [
+export const principles: readonly { title: string; statement: string; detail?: string }[] = [
   {
-    index: "01",
-    title: "Purposeful design",
-    statement: "Every interaction should have a reason to exist.",
-    detail: "If a screen, a sound or a rule does not make the game better to play, it does not ship.",
+    title: "Feel first",
+    statement: "A game of touch has to feel right in the hand before anything else ships.",
   },
   {
-    index: "02",
-    title: "Gameplay first",
-    statement: "The experience matters more than the marketing.",
-    detail: "We start with how a thing feels in the hand, and we let everything else follow from there.",
+    title: "Nothing hidden",
+    statement: "No account and nothing to buy.",
+    detail: "Reward videos are optional, and one short ad plays after each match. We say so up front.",
   },
   {
-    index: "03",
-    title: "Built to evolve",
-    statement: "Great games grow through thoughtful development.",
-    detail: "A release is the point where players start teaching us. We plan to keep improving what we ship.",
+    title: "Every change, dated",
+    statement: "Updates are written up on this site, with their dates.",
   },
-] as const;
+];

@@ -16,6 +16,29 @@ export type Article = {
 
 export const articles: Article[] = [
   {
+    slug: "carrom-crest-2-0-4-is-on-google-play",
+    title: "Carrom Crest 2.0.4 is on Google Play",
+    date: "2026-12-09",
+    category: "Release",
+    excerpt: "One page for every reward, two lands rebuilt, a new icon and a smaller download.",
+    image: {
+      src: "/images/carrom-crest/news/pharaoh-gold-angle.webp",
+      alt: "The Pharaoh Gold board in Carrom Crest, seen low across a corner: pale wood in a black ebony frame, with the coins set in the centre, on a dark red background.",
+      width: 1920,
+      height: 1080,
+    },
+    body: [
+      "Carrom Crest 2.0.4 is live on Google Play as of 9 December 2026.",
+      "Everything you can collect now sits on one Rewards page: the login week, the champion chest, daily gifts and missions.",
+      "Watch & earn puts the optional videos in one place. Watch one if you want coins, Crest Cash, an extra spin or an early gift.",
+      "Against the computer, the biggest coin bets now open up as the opponent gets harder.",
+      "Two lands have been rebuilt: Ysmeera, the Camp of Mirrors in the Glass Sands, and Solmira, the Bay of Drums on the Wild Edge.",
+      "The game also has a new icon and a new opening card, cleaner menus, a smaller download and fixes.",
+      "One change to ads: a short full-screen ad now plays after each finished match. Rewarded videos stay optional, and there are still no purchases. The game's privacy policy has been updated for this version.",
+      "The trailer on the Carrom Crest page is new as well. It runs for a minute and shows the wooden tables.",
+    ],
+  },
+  {
     slug: "carrom-crest-2-0-2-is-on-google-play",
     title: "Carrom Crest 2.0.2 is on Google Play",
     date: "2026-11-16",
@@ -43,10 +66,10 @@ export const articles: Article[] = [
     category: "Studio",
     excerpt: "Suwexa Gaming now has a home of its own on the web, and a place to show the work as it happens.",
     image: {
-      src: "/images/studio/ridge.webp",
-      alt: "A dark mountain ridge at last light, with a fractured monolith standing on the plain before it.",
-      width: 2880,
-      height: 1200,
+      src: "/images/carrom-crest/lands/ysmeera-band.webp",
+      alt: "Ysmeera, the Camp of Mirrors, one of the 21 lands in Carrom Crest: tents and lanterns at dusk before a line of mirrored towers.",
+      width: 2458,
+      height: 1024,
     },
     body: [
       "Suwexa Gaming is an independent game development studio, and as of today this site is where we show what we are making.",

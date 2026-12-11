@@ -1,17 +1,17 @@
 import Image, { getImageProps } from "next/image";
 import Link from "next/link";
-import { HeroMotion } from "@/components/sections/HeroMotion";
 import { Arrow } from "@/components/ui/primitives";
 import { games, statusLabel } from "@/content/games";
 import { articles, formatDate } from "@/content/news";
+import { HeroMotion } from "./HeroMotion";
 
 const ALT =
-  "A tall black monolith split into drifting slabs, lit from behind by a low golden sun, standing on a dark plain before a mountain ridge.";
+  "Seravane, the Long Sea Wall, from Carrom Crest's own panorama of the land: a stone sea wall with a tall gate and small towers across still water at sunset, seen from a cobbled shore.";
 
 function HeroArt() {
   const common = { alt: ALT, sizes: "100vw", priority: true, quality: 85 };
-  const { props: wide } = getImageProps({ ...common, src: "/images/studio/hero-wide.webp", width: 2560, height: 1440 });
-  const { props: tall } = getImageProps({ ...common, src: "/images/studio/hero-tall.webp", width: 1170, height: 2080 });
+  const { props: wide } = getImageProps({ ...common, src: "/images/carrom-crest/hero-seravane-wide.webp", width: 1600, height: 900 });
+  const { props: tall } = getImageProps({ ...common, src: "/images/carrom-crest/hero-seravane-tall.webp", width: 720, height: 1280 });
   return (
     <picture>
       <link rel="preload" as="image" media="(min-aspect-ratio: 6/5)" imageSrcSet={wide.srcSet} imageSizes="max(100vw, 178vh)" fetchPriority="high" />
@@ -19,7 +19,7 @@ function HeroArt() {
       <source media="(min-aspect-ratio: 6/5)" srcSet={wide.srcSet} sizes="max(100vw, 178vh)" />
       <source srcSet={tall.srcSet} sizes="100vw" />
       {/* eslint-disable-next-line jsx-a11y/alt-text -- alt text arrives through the image props */}
-      <img {...tall} className="settle absolute inset-0 h-full w-full object-cover object-top art-wide:object-[100%_50%]" />
+      <img {...tall} className="settle absolute inset-0 h-full w-full object-cover object-top art-wide:object-center" />
     </picture>
   );
 }
@@ -35,6 +35,7 @@ export function Hero() {
         <HeroMotion />
         <div className="absolute inset-0 bg-gradient-to-t from-ink from-30% via-ink/55 via-[44%] to-transparent to-[60%] max-sm:via-ink/80 max-sm:via-[50%] max-sm:to-[66%] art-wide:from-ink art-wide:from-0% art-wide:via-transparent art-wide:via-40% art-wide:to-transparent" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-ink/70 via-transparent to-transparent art-wide:block" />
+        <div aria-hidden="true" className="grain" />
       </div>
 
       <div className="shell flex flex-1 flex-col justify-end pt-[44svh] pb-7 art-wide:pt-32 md:pb-10">
