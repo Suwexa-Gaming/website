@@ -30,12 +30,12 @@ export function Showcase() {
       </p>
 
       <div className="mt-20 space-y-24 md:mt-32 md:space-y-40">
-        {/* Game design: the plan view of the world in our key art. */}
+        {/* Game design: the game's own world map, the one the World Tour road is drawn on. */}
         <div className="grid items-end gap-8 md:grid-cols-12 md:gap-6">
           <figure className="cut-br relative aspect-[10/7] overflow-clip md:col-span-8" data-reveal="image">
             <Image
-              src="/images/studio/survey.webp"
-              alt="A survey sheet of invented terrain: fine contour lines, with gold index contours and a light grid over black."
+              src="/images/carrom-crest/world-map.webp"
+              alt="Part of the painted world map from Carrom Crest, the map the World Tour's road is drawn on: green islands and snowy mountain ranges in a deep blue sea."
               fill
               sizes="(min-width: 768px) 66vw, 100vw"
               className="ken-burns object-cover"
