@@ -846,6 +846,84 @@ body {
   }
 }
 
+/* The striker slider under the playable table (components/game/StrikeTable.tsx): the game's wooden bar,
+   with the striker itself as the handle. The handle's travel matches the striker's line on the board, so
+   the bar is that span plus one handle wide. The striker picture arrives with the table's own pictures. */
+.striker-slider {
+  --thumb: 2.5rem;
+  width: calc(54.23% + var(--thumb));
+  height: var(--thumb);
+  appearance: none;
+  background: transparent;
+  cursor: ew-resize;
+}
+
+.striker-slider::-webkit-slider-runnable-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e9c98f, #b88744 55%, #87592a);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 2px 8px rgb(0 0 0 / 0.5);
+}
+
+.striker-slider::-moz-range-track {
+  height: 0.55rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e9c98f, #b88744 55%, #87592a);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.35),
+    inset 0 -1px 0 rgb(0 0 0 / 0.3),
+    0 2px 8px rgb(0 0 0 / 0.5);
+}
+
+.striker-slider::-webkit-slider-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  margin-top: calc((0.55rem - var(--thumb)) / 2);
+  appearance: none;
+  border-radius: 50%;
+  background: var(--striker, none) center / 102% no-repeat, #e9dcc0;
+  box-shadow:
+    0 0 0 2px rgb(236 203 134 / 0.9),
+    0 6px 14px rgb(0 0 0 / 0.55);
+}
+
+.striker-slider::-moz-range-thumb {
+  width: var(--thumb);
+  height: var(--thumb);
+  border: 0;
+  border-radius: 50%;
+  background: var(--striker, none) center / 102% no-repeat, #e9dcc0;
+  box-shadow:
+    0 0 0 2px rgb(236 203 134 / 0.9),
+    0 6px 14px rgb(0 0 0 / 0.55);
+}
+
+.striker-slider:focus-visible {
+  outline: none;
+}
+
+.striker-slider:focus-visible::-webkit-slider-thumb {
+  box-shadow:
+    0 0 0 2px var(--color-ink),
+    0 0 0 4px var(--color-gold),
+    0 6px 14px rgb(0 0 0 / 0.55);
+}
+
+.striker-slider:focus-visible::-moz-range-thumb {
+  box-shadow:
+    0 0 0 2px var(--color-ink),
+    0 0 0 4px var(--color-gold),
+    0 6px 14px rgb(0 0 0 / 0.55);
+}
+
+.striker-slider:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

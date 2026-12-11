@@ -44,7 +44,7 @@ const BOARDS = [
 export function Showcase() {
   return (
     <section aria-labelledby="showcase-title" className="section shell">
-      <SectionLabel index="04">What we work on</SectionLabel>
+      <SectionLabel index="03">What we work on</SectionLabel>
       <h2 id="showcase-title" className="display display-xl mt-12 max-w-[12ch] md:mt-16" data-reveal>
         One world, taken apart.
       </h2>
@@ -72,23 +72,10 @@ export function Showcase() {
           </div>
         </div>
 
-        {/* Interactive experiences: the reader plays. */}
-        <div className="grid items-center gap-8 md:grid-cols-12 md:gap-6">
-          <div className="md:order-2 md:col-span-5 md:col-start-8">
-            <Discipline index="B" title="Interactive experiences">
-              We would rather show you than tell you. This table is a small sketch made for this page, simpler than any
-              game of ours. Try it.
-            </Discipline>
-          </div>
-          <div className="md:order-1 md:col-span-6" data-reveal>
-            <StrikeTable />
-          </div>
-        </div>
-
         {/* Gameplay systems: a real rule, as a chain of consequences. */}
         <div className="grid gap-8 border-y border-line py-12 md:grid-cols-12 md:gap-6 md:py-20">
           <div className="md:col-span-4">
-            <Discipline index="C" title="Gameplay systems">
+            <Discipline index="B" title="Gameplay systems">
               A good rule creates a story. In carrom, the queen has been making them for generations.
             </Discipline>
           </div>
@@ -108,11 +95,43 @@ export function Showcase() {
           </ol>
         </div>
 
+        {/* Interactive experiences: the reader plays. */}
+        <div className="grid items-center gap-8 md:grid-cols-12 md:gap-6">
+          <div className="md:order-2 md:col-span-4 md:col-start-9">
+            <Discipline index="C" title="Interactive experiences">
+              We would rather show you than tell you. This table is a small sketch made for this page, simpler than any
+              game of ours. Try it.
+            </Discipline>
+          </div>
+          <div className="w-full max-w-[52rem] md:order-1 md:col-span-7" data-reveal>
+            <StrikeTable />
+          </div>
+        </div>
+
+        {/* Game technology: a real board, mid-shot. */}
+        <div className="relative isolate overflow-clip">
+          <figure className="relative aspect-[4/5] sm:aspect-[16/10] md:aspect-[21/10]" data-reveal="image">
+            <Image
+              src="/images/carrom-crest/board-blaze-wide.webp"
+              alt="A Carrom Crest board mid-shot: the striker blazes after a strong hit, with red and blue coins spread across the wood."
+              fill
+              sizes="100vw"
+              className="ken-burns object-cover object-[75%_center]"
+            />
+          </figure>
+          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent pt-32">
+            <Discipline index="D" title="Game technology">
+              Our work runs on open tools. Carrom Crest is built with the Godot engine, with its own deterministic physics
+              and a computer opponent that tests candidate shots against the real rules.
+            </Discipline>
+          </div>
+        </div>
+
         {/* Mobile gaming: the game on a phone, held up in front of one of its own lands. The scene runs
             edge to edge and fades into the page; the words keep the same left line as the others. */}
         <div className="phone-stage relative isolate md:h-[clamp(36rem,48vw,52rem)]">
           <div className="relative z-10 pb-6 md:absolute md:inset-y-0 md:left-0 md:flex md:w-[44%] md:items-center md:pb-0">
-            <Discipline index="D" title="Mobile gaming">
+            <Discipline index="E" title="Mobile gaming">
               The phone is a serious place to play. Carrom Crest needs no account. Friends join one table with a six-digit
               code from anywhere, or over a shared Wi-Fi with no internet at all.
             </Discipline>
@@ -169,31 +188,12 @@ export function Showcase() {
 
         {/* User experience: the boards in play, one phone each, sliding past. */}
         <div>
-          <Discipline index="E" title="User experience">
+          <Discipline index="F" title="User experience">
             Every shot begins with a question: where will this go? The compass guide answers it, then gets out of the way.
             Turn it off when you no longer need it.
           </Discipline>
           <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2 md:mt-16" data-reveal>
             <BoardStrip boards={BOARDS} label="Ten boards from the game's store, as they look in play" />
-          </div>
-        </div>
-
-        {/* Game technology: a real board, mid-shot. */}
-        <div className="relative isolate overflow-clip">
-          <figure className="relative aspect-[4/5] sm:aspect-[16/10] md:aspect-[21/10]" data-reveal="image">
-            <Image
-              src="/images/carrom-crest/board-blaze-wide.webp"
-              alt="A Carrom Crest board mid-shot: the striker blazes after a strong hit, with red and blue coins spread across the wood."
-              fill
-              sizes="100vw"
-              className="ken-burns object-cover object-[75%_center]"
-            />
-          </figure>
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent pt-32">
-            <Discipline index="F" title="Game technology">
-              Our work runs on open tools. Carrom Crest is built with the Godot engine, with its own deterministic physics
-              and a computer opponent that tests candidate shots against the real rules.
-            </Discipline>
           </div>
         </div>
       </div>

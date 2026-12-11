@@ -5,7 +5,7 @@ export function Philosophy() {
   return (
     <section aria-labelledby="philosophy-title" className="bg-ink-2">
       <div className="section shell">
-        <SectionLabel index="03">How we work</SectionLabel>
+        <SectionLabel index="04">How we work</SectionLabel>
         <h2 id="philosophy-title" className="sr-only">
           How we work
         </h2>

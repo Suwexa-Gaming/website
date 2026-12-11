@@ -14,8 +14,8 @@ export default function Home() {
       <TableAct />
       <StudioIntro />
       <FeaturedGames />
-      <Philosophy />
       <Showcase />
+      <Philosophy />
       <NewsSection />
       <ContactSection />
     </>

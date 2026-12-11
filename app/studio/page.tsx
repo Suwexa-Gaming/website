@@ -64,8 +64,8 @@ export default function StudioPage() {
         </div>
       </section>
 
-      <Philosophy />
       <Showcase />
+      <Philosophy />
 
       <section id="press" aria-labelledby="press-title" className="scroll-mt-24 bg-ink-2">
         <div className="section shell">
