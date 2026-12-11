@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { BoardStrip } from "@/components/game/BoardStrip";
+import { ShotLab } from "@/components/game/ShotLab";
 import { StrikeTable } from "@/components/game/StrikeTable";
 import { LoopVideo } from "@/components/ui/LoopVideo";
 import { Phone } from "@/components/ui/Phone";
@@ -15,10 +16,11 @@ function Discipline({ index, title, children }: { index: string; title: string; 
   );
 }
 
+/* The queen rule, each step shown on the game's own board with its own coins (Rosewood Mandala, Ivory & Jet). */
 const RULES = [
-  { step: "Queen pocketed", note: "Worth the most, and not yet yours." },
-  { step: "Cover on the next strike", note: "Sink one of your own to claim her." },
-  { step: "Miss, and she returns", note: "Back to the centre. The table remembers." },
+  { step: "Queen pocketed", note: "Worth the most, and not yet yours.", image: "queen-pocketed" },
+  { step: "Cover on the next strike", note: "Sink one of your own to claim her.", image: "queen-cover" },
+  { step: "Miss, and she returns", note: "Back to the centre. The table remembers.", image: "queen-returns" },
 ];
 
 /* Boards from the game's store (names from the game's cosmetics.gd), each on a screen from the game.
@@ -41,10 +43,11 @@ const BOARDS = [
   alt: `Carrom Crest on a phone: a match on ${what}.`,
 }));
 
-export function Showcase() {
+/** `index` is the section's number on the page it sits on: 03 on Home, 01 on Studio. */
+export function Showcase({ index = "03" }: { index?: string }) {
   return (
     <section aria-labelledby="showcase-title" className="section shell">
-      <SectionLabel index="03">What we work on</SectionLabel>
+      <SectionLabel index={index}>What we work on</SectionLabel>
       <h2 id="showcase-title" className="display display-xl mt-12 max-w-[12ch] md:mt-16" data-reveal>
         One world, taken apart.
       </h2>
@@ -79,16 +82,18 @@ export function Showcase() {
               A good rule creates a story. In carrom, the queen has been making them for generations.
             </Discipline>
           </div>
-          <ol className="md:col-span-7 md:col-start-6" data-reveal>
+          <ol className="relative md:col-span-7 md:col-start-6" data-reveal>
+            {/* The chain: one gold thread through the three moments. */}
+            <span aria-hidden="true" className="absolute top-16 bottom-16 left-12 w-px bg-gradient-to-b from-gold/80 via-gold/35 to-gold/80 md:top-[5.75rem] md:bottom-[5.75rem] md:left-[4.5rem]" />
             {RULES.map((rule, i) => (
-              <li key={rule.step} className="flex gap-5 border-b border-line py-6 last:border-b-0 md:gap-8">
-                <span
-                  aria-hidden="true"
-                  className={`mt-1 block h-7 w-7 shrink-0 rounded-full ${i === 0 ? "bg-[#c23a30]" : "shadow-[inset_0_0_0_1px_var(--color-gold)]"}`}
-                />
+              <li key={rule.step} className="relative flex items-center gap-6 py-4 md:gap-10 md:py-5">
+                <span className="cut-br relative block h-24 w-24 shrink-0 overflow-clip bg-ink-3 shadow-[0_20px_40px_-20px_rgba(0,0,0,0.95)] md:h-36 md:w-36">
+                  <Image src={`/images/carrom-crest/rules/${rule.image}.webp`} alt="" fill sizes="(min-width: 768px) 9rem, 6rem" className="object-cover" />
+                </span>
                 <span>
-                  <span className="display display-md block">{rule.step}</span>
-                  <span className="voice mt-2 block text-xl text-ash md:text-2xl">{rule.note}</span>
+                  <span className="eyebrow text-gold">0{i + 1}</span>
+                  <span className="display display-md mt-2 block">{rule.step}</span>
+                  <span className="voice mt-1.5 block text-xl text-ash md:text-2xl">{rule.note}</span>
                 </span>
               </li>
             ))}
@@ -108,18 +113,12 @@ export function Showcase() {
           </div>
         </div>
 
-        {/* Game technology: a real board, mid-shot. */}
+        {/* Game technology: the game's physics made visible, testing shots and playing the best. */}
         <div className="relative isolate overflow-clip">
-          <figure className="relative aspect-[4/5] sm:aspect-[16/10] md:aspect-[21/10]" data-reveal="image">
-            <Image
-              src="/images/carrom-crest/board-blaze-wide.webp"
-              alt="A Carrom Crest board mid-shot: the striker blazes after a strong hit, with red and blue coins spread across the wood."
-              fill
-              sizes="100vw"
-              className="ken-burns object-cover object-[75%_center]"
-            />
+          <figure className="relative aspect-square sm:aspect-[16/10] lg:aspect-[21/10]" data-reveal="image">
+            <ShotLab />
           </figure>
-          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink via-ink/80 to-transparent pt-32">
+          <div className="relative pt-6 lg:absolute lg:inset-x-0 lg:bottom-0 lg:pt-0">
             <Discipline index="D" title="Game technology">
               Our work runs on open tools. Carrom Crest is built with the Godot engine, with its own deterministic physics
               and a computer opponent that tests candidate shots against the real rules.

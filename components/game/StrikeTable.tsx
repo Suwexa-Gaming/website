@@ -9,11 +9,14 @@ import { useEffect, useId, useRef, useState } from "react";
  * opponent, so it stays far simpler than the game itself.
  */
 
-const ART = "/images/carrom-crest/table";
+export const ART = "/images/carrom-crest/table";
 
-/* Four tables from the game's store, each a top-priced board with a rail, a coin set and a striker from the
-   same shelf, paired the way the game's own store pictures pair them. Names are the game's (cosmetics.gd). */
+/* Tables from the game's store, each a board with a rail, a coin set and a striker. Names are the game's
+   (cosmetics.gd). The first, Pharaoh Gold on Black Ebony, is the one the table opens with; the others are
+   top-priced boards paired the way the game's own store pictures pair them. */
 export const TABLES = [
+  { board: "pharaoh", coins: "ivory-jet", striker: "ebony", name: "Pharaoh Gold", rail: "Black Ebony", set: "Ivory & Jet", cue: "Ebony & Gold" },
+  { board: "lavender", coins: "ivory-jet", striker: "ebony", name: "Lavender", rail: "Black Ebony", set: "Ivory & Jet", cue: "Ebony & Gold" },
   { board: "sandalwood", coins: "jaipur", striker: "rainbow", name: "Sandalwood Palace", rail: "Harlequin Marquetry", set: "Jaipur Star", cue: "Rainbow Marquetry" },
   { board: "rosewood", coins: "ivory-jet", striker: "gilded", name: "Rosewood Mandala", rail: "Rosewood & Brass", set: "Ivory & Jet", cue: "Gilded Crown" },
   { board: "saffron", coins: "glass-murano", striker: "spiral", name: "Saffron Paisley", rail: "Teal & Gold", set: "Murano", cue: "Royal Spiral" },
@@ -24,11 +27,11 @@ const TAU = Math.PI * 2;
 
 /* The game's measures, in millimetres, with the board's centre at 0,0 and your side at the bottom. */
 const HALF = 370;
-const SPAN = (HALF + 34) * 2; // the drawn board, rail included
-const POCKET_R = 24;
+export const SPAN = (HALF + 34) * 2; // the drawn board, rail included
+export const POCKET_R = 24;
 const POCKET_C = HALF - POCKET_R;
 const CAPTURE = 22;
-const BASELINE_Y = HALF - 101.5 - 15.9;
+export const BASELINE_Y = HALF - 101.5 - 15.9;
 const STRIKER_MAX_X = 235 - 15.9;
 const COIN_R = 18;
 const COIN_MASS = 5.5;
@@ -36,7 +39,7 @@ const STRIKER_R = 23;
 const STRIKER_MASS = 15;
 const SETUP_GAP = 0.25;
 const COINS = 17;
-const POCKETS: V[] = [
+export const POCKETS: V[] = [
   [-POCKET_C, -POCKET_C],
   [POCKET_C, -POCKET_C],
   [POCKET_C, POCKET_C],
@@ -44,7 +47,7 @@ const POCKETS: V[] = [
 ];
 
 /* The game's physics. */
-const TICK = 1 / 120;
+export const TICK = 1 / 120;
 const MAX_SUBSTEP_TRAVEL = 4;
 const MAX_SUBSTEPS = 48;
 const MAX_SHOT_TIME = 14;
@@ -57,19 +60,19 @@ const E_WALL = 0.7;
 const WALL_KEEP = 0.96;
 const POCKET_BUSY = 0.3;
 const POCKET_RATTLE = 0.45;
-const MIN_SPEED = 250;
-const MAX_SPEED = 4600;
-const POWER_CURVE = 1.4;
+export const MIN_SPEED = 250;
+export const MAX_SPEED = 4600;
+export const POWER_CURVE = 1.4;
 const MIN_FORWARD = 0.06;
 /* How far you pull, on the board: about the game's 230 px of a 720 px wide phone. */
 const PULL_DEAD = 20;
 const PULL_FULL = 250;
 const SINK_MS = 340;
 
-type V = [number, number];
-type Kind = "striker" | "white" | "black" | "queen";
-type Body = { kind: Kind; x: number; y: number; vx: number; vy: number; r: number; im: number; on: boolean };
-type World = { bodies: Body[]; time: number; busy: number[] };
+export type V = [number, number];
+export type Kind = "striker" | "white" | "black" | "queen";
+export type Body = { kind: Kind; x: number; y: number; vx: number; vy: number; r: number; im: number; on: boolean };
+export type World = { bodies: Body[]; time: number; busy: number[] };
 type Sink = { kind: Kind; x: number; y: number; pocket: number; at: number };
 type Aim = { dx: number; dy: number; power: number };
 type Art = { board: HTMLImageElement; coins: HTMLImageElement; striker: HTMLImageElement };
@@ -80,7 +83,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const add = (a: V, b: V, k = 1): V => [a[0] + b[0] * k, a[1] + b[1] * k];
 
 /** The game's opening rack (board_setup.gd): the queen, a ring of eight and an outer ring of eight. */
-function rack(x = 0): World {
+export function rack(x = 0): World {
   const d = COIN_R * 2 + SETUP_GAP;
   const n = 8;
   const at = (a: number, r: number): V => [Math.cos(a) * r, Math.sin(a) * r];
@@ -216,7 +219,7 @@ function substep(w: World, dt: number, onPocket: (b: Body, pocket: number) => vo
 }
 
 /** One fixed tick, split so nothing moves more than 4 mm per sub-step. Returns true while anything moves. */
-function tick(w: World, onPocket: (b: Body, pocket: number) => void) {
+export function tick(w: World, onPocket: (b: Body, pocket: number) => void) {
   let top = 0;
   for (const b of w.bodies) if (b.on) top = Math.max(top, b.vx * b.vx + b.vy * b.vy);
   if (top === 0) return false;
@@ -499,8 +502,8 @@ function drawAim(ctx: CanvasRenderingContext2D, w: World, s: V, aim: Aim, pulse:
 
 /* ---- The table ----------------------------------------------------------------------------------------- */
 
-const CELL = 144; // coins-*.webp: Player 1's colour, Player 2's colour, the queen, the shadow
-const CELLS: Record<Kind, number> = { white: 0, black: 1, queen: 2, striker: -1 };
+export const CELL = 144; // coins-*.webp: Player 1's colour, Player 2's colour, the queen, the shadow
+export const CELLS: Record<Kind, number> = { white: 0, black: 1, queen: 2, striker: -1 };
 
 class Table {
   world = rack();
