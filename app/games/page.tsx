@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { GameFilm } from "@/components/game/GameFilm";
 import { Arrow, PageHeader, SectionLabel } from "@/components/ui/primitives";
@@ -27,8 +28,17 @@ export default function GamesPage() {
             <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-end md:p-10">
               <div>
                 <p className="eyebrow text-gold">{statusLabel[game.status]}</p>
-                <h2 className="display display-xl mt-3">{game.title}</h2>
-                <p className="mt-3 text-bone/85">
+                <h2 className="mt-5">
+                  <Image
+                    src={game.logo.src}
+                    alt={game.title}
+                    width={game.logo.width}
+                    height={game.logo.height}
+                    sizes="(min-width: 768px) 360px, 60vw"
+                    className="h-auto w-[60vw] max-w-[360px] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]"
+                  />
+                </h2>
+                <p className="mt-5 text-bone/85">
                   {game.genre} · {game.platforms.join(", ")}
                 </p>
               </div>

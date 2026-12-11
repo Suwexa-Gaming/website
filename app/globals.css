@@ -846,6 +846,15 @@ body {
   }
 }
 
+/* The game film's panel on larger screens (components/game/GameFilm.tsx): soft on every edge, so the film
+   melts into its own glow. */
+.film-panel {
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(to right, transparent, #000 22%, #000 78%, transparent), linear-gradient(to bottom, transparent, #000 12%, #000 82%, transparent);
+  mask-composite: intersect;
+}
+
 /* The striker slider under the playable table (components/game/StrikeTable.tsx): the game's wooden bar,
    with the striker itself as the handle. The handle's travel matches the striker's line on the board, so
    the bar is that span plus one handle wide. The striker picture arrives with the table's own pictures. */

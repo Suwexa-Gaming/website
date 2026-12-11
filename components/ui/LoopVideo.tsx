@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 
 type Props = {
   /** The full-size loop, for wide screens on a good connection. */
@@ -13,13 +13,15 @@ type Props = {
   /** How wide the poster shows, for picking its size. Full width unless given. */
   sizes?: string;
   className?: string;
+  /** A small canvas to paint the playing frames into, about a dozen times a second, for a soft glow around the video. */
+  glow?: RefObject<HTMLCanvasElement | null>;
 };
 
 /**
  * A silent background loop that loads only when it comes near the screen, plays only while it can
  * be seen, and never plays for visitors who ask for reduced motion.
  */
-export function LoopVideo({ src, srcSmall, poster, sizes = "100vw", className = "" }: Props) {
+export function LoopVideo({ src, srcSmall, poster, sizes = "100vw", className = "", glow }: Props) {
   const video = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -51,11 +53,34 @@ export function LoopVideo({ src, srcSmall, poster, sizes = "100vw", className = 
     });
     near.observe(element);
     seen.observe(element);
+
+    // The glow: the middle of each frame, painted small; the page blurs and stretches it.
+    let frame = 0;
+    let last = 0;
+    const paint = (time: number) => {
+      frame = requestAnimationFrame(paint);
+      const canvas = glow?.current;
+      if (!canvas || time - last < 80 || element.readyState < 2) return;
+      last = time;
+      const band = (element.videoWidth * canvas.height) / canvas.width;
+      canvas.getContext("2d")?.drawImage(element, 0, (element.videoHeight - band) / 2, element.videoWidth, band, 0, 0, canvas.width, canvas.height);
+    };
+    const start = () => {
+      cancelAnimationFrame(frame);
+      if (glow) frame = requestAnimationFrame(paint);
+    };
+    const stop = () => cancelAnimationFrame(frame);
+    element.addEventListener("playing", start);
+    element.addEventListener("pause", stop);
+
     return () => {
       near.disconnect();
       seen.disconnect();
+      stop();
+      element.removeEventListener("playing", start);
+      element.removeEventListener("pause", stop);
     };
-  }, [src, srcSmall]);
+  }, [src, srcSmall, glow]);
 
   return (
     <>

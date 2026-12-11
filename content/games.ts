@@ -29,13 +29,11 @@ export type GameTrailer = {
   uploadDate: string;
 };
 
-/** A silent loop from the game's own film: a tall cut in two sizes and a wide band of it, each with a still. */
+/** A silent loop from the game's own film, tall, in two sizes, with a still. */
 export type GameFilm = {
-  wide: string;
   tall: string;
   tallSmall: string;
-  posterWide: string;
-  posterTall: string;
+  poster: string;
 };
 
 export type Game = {
@@ -118,11 +116,9 @@ export const games: Game[] = [
     },
     // The walk through the castle: the first 38 seconds of the game's opening film.
     film: {
-      wide: "/video/castle-walk-wide.mp4",
       tall: "/video/castle-walk-tall-720.mp4",
       tallSmall: "/video/castle-walk-tall-480.mp4",
-      posterWide: `${CARROM}/castle-walk-wide.webp`,
-      posterTall: `${CARROM}/castle-walk-tall.webp`,
+      poster: `${CARROM}/castle-walk-tall.webp`,
     },
     // The logo from the game's own main menu.
     logo: {
