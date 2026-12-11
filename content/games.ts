@@ -133,8 +133,8 @@ export const games: Game[] = [
       posterAlt: "A frame from the Carrom Crest trailer: the words \"Tables in true 3D.\" beside a phone showing a wooden carrom board tilted in 3D, on a deep red background.",
       width: 1920,
       height: 1080,
-      duration: "1:01",
-      isoDuration: "PT1M1S",
+      duration: "0:55",
+      isoDuration: "PT55S",
       uploadDate: "2026-11-22",
     },
     screens: [
