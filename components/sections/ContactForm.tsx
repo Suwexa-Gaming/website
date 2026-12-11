@@ -12,7 +12,7 @@ const fieldClass =
 function Field({ id, label, error, children }: { id: string; label: string; error?: string; children: React.ReactNode }) {
   return (
     <div>
-      <label htmlFor={id} className="eyebrow text-[0.65rem] text-ash">
+      <label htmlFor={id} className="eyebrow eyebrow-sm text-ash">
         {label}
       </label>
       {children}
@@ -75,7 +75,7 @@ export function ContactForm({ hasBackend, email }: { hasBackend: boolean; email:
 
   if (status.kind === "sent") {
     return (
-      <p role="status" className="voice text-4xl text-bone">
+      <p role="status" className="voice voice-m text-bone">
         Thank you. <em className="text-ash">Your message is with us.</em>
       </p>
     );
@@ -142,7 +142,7 @@ export function ContactForm({ hasBackend, email }: { hasBackend: boolean; email:
         <button type="submit" disabled={status.kind === "sending"} className="btn btn-primary disabled:opacity-60">
           {status.kind === "sending" ? "Sending" : hasBackend ? "Send message" : "Continue in your email app"} <Arrow />
         </button>
-        <p role="status" className="text-sm text-ash">
+        <p role="status" className="lede-sm">
           {status.kind === "failed" ? <span className="text-[#ec9087]">{status.message}</span> : null}
           {status.kind === "drafted" ? "Your email app should now be open with your message ready to send." : null}
         </p>

@@ -99,14 +99,31 @@ body {
     font-size: clamp(1.85rem, 3.4vw, 3.4rem);
   }
 
-  /* Small tracked label. */
+  /* Small tracked label, in two sizes: the label, and the small label for captions, dates and tags. */
   .eyebrow {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
     font-weight: 600;
     font-stretch: 110%;
     letter-spacing: 0.22em;
     text-transform: uppercase;
     line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Text set on a picture or film: a soft dark halo keeps it readable on bright frames. */
+  .text-lift {
+    text-shadow:
+      0 1px 2px rgb(8 9 11 / 0.55),
+      0 2px 20px rgb(8 9 11 / 0.5);
+  }
+
+  .text-lift .btn {
+    text-shadow: none;
+  }
+
+  .eyebrow-sm {
+    font-size: 0.66rem;
+    letter-spacing: 0.2em;
   }
 
   /* The studio's speaking voice, for statements. */
@@ -115,19 +132,57 @@ body {
     font-weight: 400;
     letter-spacing: -0.028em;
     line-height: 1.16;
+    text-wrap: balance;
   }
 
   .voice em {
     font-style: normal;
   }
 
-  /* Descriptions. */
+  /* Statement sizes: S for short notes, M for quotes, L for a page's opening line. */
+  .voice-s {
+    font-size: 1.25rem;
+  }
+
+  .voice-m {
+    font-size: 1.75rem;
+  }
+
+  .voice-l {
+    font-size: 2.2rem;
+  }
+
+  @media (min-width: 48rem) {
+    .voice-s {
+      font-size: 1.5rem;
+    }
+
+    .voice-m {
+      font-size: 2.25rem;
+    }
+
+    .voice-l {
+      font-size: 3.25rem;
+    }
+  }
+
+  /* Descriptions, in two sizes: the paragraph, and the small paragraph for cards, lists and captions. */
   .lede {
     font-family: var(--font-text);
-    font-size: clamp(1.05rem, 1.25vw, 1.25rem);
-    line-height: 1.58;
+    font-size: clamp(1.0625rem, 1.25vw, 1.125rem);
+    line-height: 1.6;
     letter-spacing: -0.008em;
     color: var(--color-ash);
+    text-wrap: pretty;
+  }
+
+  .lede-sm {
+    font-family: var(--font-text);
+    font-size: 1rem;
+    line-height: 1.6;
+    letter-spacing: -0.005em;
+    color: var(--color-ash);
+    text-wrap: pretty;
   }
 
   /* "The cut": the angle of the S in the logo, used on images and buttons. */

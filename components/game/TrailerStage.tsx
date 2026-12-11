@@ -113,10 +113,10 @@ export function TrailerStage({ title, trailer }: { title: string; trailer: GameT
         {/* Below the film on phones, where it would cover the picture. */}
         <span className="mt-4 flex items-start justify-between gap-4 md:hidden">
           <span>
-            <span className="eyebrow block text-[0.62rem] text-gold">Official trailer</span>{" "}
+            <span className="eyebrow eyebrow-sm block text-gold">Official trailer</span>{" "}
             <span className="display mt-1.5 block text-2xl">{title}</span>
           </span>{" "}
-          <span className="eyebrow shrink-0 text-[0.62rem] text-bone/80">{trailer.duration} · Sound on</span>
+          <span className="eyebrow eyebrow-sm shrink-0 text-bone/80">{trailer.duration} · Sound on</span>
         </span>
       </a>
 
@@ -143,7 +143,7 @@ export function TrailerStage({ title, trailer }: { title: string; trailer: GameT
         <button
           type="button"
           onClick={() => dialog.current?.close()}
-          className="eyebrow absolute top-4 right-4 flex min-h-11 items-center gap-3 bg-ink/70 px-4 text-[0.68rem] text-bone hover:text-gold md:top-6 md:right-6"
+          className="eyebrow absolute top-4 right-4 flex min-h-11 items-center gap-3 bg-ink/70 px-4 eyebrow-sm text-bone hover:text-gold md:top-6 md:right-6"
         >
           Close
           <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">

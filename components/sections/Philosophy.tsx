@@ -22,8 +22,8 @@ export function Philosophy({ index = "04" }: { index?: string }) {
                 <h3 className="display display-md">{item.title}</h3>
               </div>
               <div className="md:col-span-7">
-                <p className="voice text-[1.75rem] text-bone md:text-[2.25rem]">{item.statement}</p>
-                {item.detail ? <p className="lede mt-4 !text-[1.05rem]">{item.detail}</p> : null}
+                <p className="voice voice-m text-bone">{item.statement}</p>
+                {item.detail ? <p className="lede-sm mt-4">{item.detail}</p> : null}
               </div>
             </li>
           ))}

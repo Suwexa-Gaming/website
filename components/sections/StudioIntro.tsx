@@ -22,13 +22,13 @@ export function StudioIntro() {
             className="ken-burns object-cover"
           />
           {/* The table is a studio render, not gameplay, and says so. */}
-          <figcaption className="eyebrow absolute bottom-3 left-4 text-[0.6rem] text-bone/70 md:bottom-4 md:left-5">
+          <figcaption className="eyebrow eyebrow-sm absolute bottom-3 left-4 text-bone/80 md:bottom-4 md:left-5">
             Studio render
           </figcaption>
         </figure>
 
         <div className="flex flex-col justify-end lg:col-span-4 lg:col-start-9" data-reveal>
-          <p className="voice text-[1.9rem] text-bone md:text-[2.5rem]">We make games. That is the whole of it, and it is plenty.</p>
+          <p className="voice voice-l text-bone">We make games. That is the whole of it, and it is plenty.</p>
           <p className="lede mt-7">
             Suwexa Gaming is an independent studio. We design and build our own games, from the first rule to the last
             sound, and we keep the things that make a game worth returning to at the centre of the work.

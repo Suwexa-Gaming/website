@@ -77,7 +77,7 @@ export default async function GamePage({ params }: Props) {
         <div className="absolute inset-0 -z-10 hidden bg-gradient-to-r from-ink/85 via-ink/35 via-45% to-ink/0 lg:block" />
         <div className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-ink to-transparent" />
         <div aria-hidden="true" className="grain -z-10" />
-        <div className="shell pt-40 pb-12 md:pb-16">
+        <div className="text-lift shell pt-40 pb-12 md:pb-16">
           <p className="eyebrow rise text-gold">{statusLabel[game.status]}</p>
           <h1 className="rise mt-5" style={{ "--d": "100ms" } as React.CSSProperties}>
             <Image src={game.logo.src} alt={game.title} width={game.logo.width} height={game.logo.height} priority fetchPriority="high" sizes="(min-width: 768px) 460px, 70vw" className="h-auto w-[70vw] max-w-[460px] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]" />
@@ -96,7 +96,7 @@ export default async function GamePage({ params }: Props) {
       <dl className="shell grid grid-cols-2 gap-x-6 gap-y-6 border-b border-line py-8 md:grid-cols-6">
         {game.facts.map((fact) => (
           <div key={fact.label}>
-            <dt className="eyebrow text-[0.62rem] text-ash">{fact.label}</dt>
+            <dt className="eyebrow eyebrow-sm text-ash">{fact.label}</dt>
             <dd className="mt-1.5 text-sm font-medium">{fact.value}</dd>
           </div>
         ))}
@@ -109,7 +109,7 @@ export default async function GamePage({ params }: Props) {
       ) : null}
 
       <section aria-label="About the game" className="section shell grid gap-10 lg:grid-cols-12 lg:gap-6">
-        <p className="voice text-[2.1rem] text-bone md:text-[3.1rem] lg:col-span-6" data-reveal>
+        <p className="voice voice-l text-bone lg:col-span-6" data-reveal>
           {game.summary}
         </p>
         <div className="space-y-5 lg:col-span-5 lg:col-start-8" data-reveal>
@@ -174,7 +174,7 @@ export default async function GamePage({ params }: Props) {
                 <h3 className="display display-md">{group.title}</h3>
                 <ul className="mt-6 space-y-4">
                   {group.items.map((item) => (
-                    <li key={item} className="border-t border-line pt-4 font-text text-[1.02rem] leading-normal text-ash">
+                    <li key={item} className="lede-sm border-t border-line pt-4">
                       {item}
                     </li>
                   ))}
@@ -187,7 +187,7 @@ export default async function GamePage({ params }: Props) {
                   <h3 className="display display-md md:col-span-4">{group.title}</h3>
                   <ul className="grid gap-4 md:col-span-8 md:grid-cols-3 md:gap-6">
                     {group.items.map((item) => (
-                      <li key={item} className="border-t border-line pt-4 font-text text-[1.02rem] leading-normal text-ash">
+                      <li key={item} className="lede-sm border-t border-line pt-4">
                         {item}
                       </li>
                     ))}

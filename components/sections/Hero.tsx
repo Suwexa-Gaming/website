@@ -38,8 +38,8 @@ export function Hero() {
         <div aria-hidden="true" className="grain" />
       </div>
 
-      <div className="shell flex flex-1 flex-col justify-end pt-[44svh] pb-7 art-wide:pt-32 md:pb-10">
-        <p className="eyebrow rise text-gold max-sm:text-[0.62rem] max-sm:tracking-[0.16em]" style={{ "--d": "150ms" } as React.CSSProperties}>
+      <div className="text-lift shell flex flex-1 flex-col justify-end pt-[44svh] pb-7 art-wide:pt-32 md:pb-10">
+        <p className="eyebrow rise text-gold max-sm:text-[0.66rem] max-sm:tracking-[0.16em]" style={{ "--d": "150ms" } as React.CSSProperties}>
           Independent game development studio
         </p>
         <h1 id="hero-title" className="display display-hero mt-5">
@@ -77,7 +77,7 @@ export function Hero() {
               <Image src={game.keyArt.src} alt="" fill sizes="80px" className="object-cover" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="eyebrow block text-[0.62rem] text-gold">{statusLabel[game.status]}</span>
+              <span className="eyebrow eyebrow-sm block text-gold">{statusLabel[game.status]}</span>
               <span className="mt-1 block truncate text-sm font-medium">
                 {game.title}: {game.subtitle}
               </span>
@@ -86,7 +86,7 @@ export function Hero() {
           </Link>
           <Link href={`/news/${latest.slug}`} className="group hidden items-center gap-4 py-4 sm:flex sm:pl-6">
             <span className="min-w-0 flex-1">
-              <span className="eyebrow block text-[0.62rem] text-ash">Latest, {formatDate(latest.date)}</span>
+              <span className="eyebrow eyebrow-sm block text-ash">Latest, {formatDate(latest.date)}</span>
               <span className="mt-1 block truncate text-sm font-medium">{latest.title}</span>
             </span>
             <Arrow className="shrink-0 text-bone/60 transition-colors group-hover:text-gold" />

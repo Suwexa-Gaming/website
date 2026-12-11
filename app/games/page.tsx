@@ -24,8 +24,8 @@ export default function GamesPage() {
             <div className="absolute inset-0 -z-10 transition-transform duration-[1.6s] ease-cinema group-hover:scale-[1.03]">
               <GameFilm film={game.film} />
             </div>
-            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink via-ink/40 to-transparent" />
-            <div className="flex flex-col justify-between gap-6 p-6 md:flex-row md:items-end md:p-10">
+            <div className="absolute inset-0 -z-10 bg-gradient-to-t from-ink from-10% via-ink/55 via-45% to-transparent" />
+            <div className="text-lift flex flex-col justify-between gap-6 p-6 md:flex-row md:items-end md:p-10">
               <div>
                 <p className="eyebrow text-gold">{statusLabel[game.status]}</p>
                 <h2 className="mt-5">
@@ -38,7 +38,7 @@ export default function GamesPage() {
                     className="h-auto w-[60vw] max-w-[360px] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]"
                   />
                 </h2>
-                <p className="mt-5 text-bone/85">
+                <p className="lede-sm mt-5 text-bone/80">
                   {game.genre} · {game.platforms.join(", ")}
                 </p>
               </div>
@@ -63,7 +63,7 @@ export default function GamesPage() {
           {genreSpace.map((genre) => (
             <li key={genre.name} className="border-b border-line py-7 sm:pr-6 lg:border-r lg:pl-6 lg:first:pl-0 lg:last:border-r-0">
               <p className="display display-md">{genre.name}</p>
-              <p className="voice mt-3 text-xl text-ash">{genre.note}</p>
+              <p className="voice voice-s mt-3 text-ash">{genre.note}</p>
             </li>
           ))}
         </ul>

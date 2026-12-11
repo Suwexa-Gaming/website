@@ -63,7 +63,7 @@ export default async function ArticlePage({ params }: Props) {
       <div className="shell grid gap-10 py-16 md:grid-cols-12 md:py-24">
         <div className="md:col-span-8 md:col-start-3">
           <Prose>
-            <p className="voice !text-[1.9rem] !leading-[1.2] !text-bone md:!text-[2.3rem]">{article.excerpt}</p>
+            <p className="voice voice-m !leading-[1.2] !text-bone">{article.excerpt}</p>
             {article.body.map((paragraph) => (
               <p key={paragraph}>{paragraph}</p>
             ))}

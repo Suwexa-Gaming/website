@@ -18,12 +18,12 @@ function Drift({ land, sizes }: { land: Land; sizes: string }) {
 function Words({ land, size }: { land: Land; size: "lg" | "md" }) {
   return (
     <>
-      {land.region ? <span className="eyebrow block text-gold">{land.region}</span> : null}
-      <span className={`display mt-2 block ${size === "lg" ? "display-h3" : "display-md"}`}>{land.name}</span>
+      {land.region ? <span className="text-lift eyebrow block text-gold">{land.region}</span> : null}
+      <span className={`text-lift display mt-2 block ${size === "lg" ? "display-h3" : "display-md"}`}>{land.name}</span>
       {land.place ? (
-        <span className={`voice mt-2 block text-bone ${size === "lg" ? "text-xl md:text-2xl" : "text-xl"}`}>{land.place}</span>
+        <span className={"text-lift voice voice-s mt-2 block text-bone"}>{land.place}</span>
       ) : null}
-      {land.line ? <span className="lede mt-1 block max-w-md !text-[1rem] text-bone/75">{land.line}</span> : null}
+      {land.line ? <span className="text-lift lede-sm mt-1 block max-w-md text-bone/80">{land.line}</span> : null}
     </>
   );
 }
@@ -39,7 +39,7 @@ function Wide({ land, className = "" }: { land: Land; className?: string }) {
         <Drift land={land} sizes="100vw" />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-ink via-ink/60 via-25% to-transparent to-55% md:block"
+          className="absolute inset-0 -z-10 hidden bg-gradient-to-t from-ink via-ink/75 via-35% to-transparent to-65% md:block"
         />
         <div aria-hidden="true" className="grain -z-10" />
       </div>

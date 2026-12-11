@@ -961,18 +961,18 @@ export function StrikeTable() {
         />
       </div>
 
-      <div className="mt-5 flex items-start justify-between gap-4 text-sm text-ash">
+      <div className="lede-sm mt-5 flex items-start justify-between gap-4">
         <p id={statusId} aria-live="polite">
           {hint} <span className="text-bone">{count}</span>
         </p>
-        <button type="button" onClick={() => table.current?.reset()} className="eyebrow -mt-1.5 shrink-0 py-2 text-[0.62rem] text-bone hover:text-gold">
+        <button type="button" onClick={() => table.current?.reset()} className="eyebrow eyebrow-sm -mt-1.5 shrink-0 py-2 text-bone hover:text-gold">
           Reset
         </button>
       </div>
 
       {/* Switching tables changes only the look: the coins stay where they are. */}
       <div className="mt-6 border-t border-line pt-5">
-        <p className="eyebrow text-[0.62rem] text-ash">Tables from the game&apos;s store</p>
+        <p className="eyebrow eyebrow-sm text-ash">Tables from the game&rsquo;s store</p>
         <div role="group" aria-label="Table" className="mt-3 flex flex-wrap gap-x-6 gap-y-1">
           {TABLES.map((option, i) => (
             <button
@@ -990,7 +990,7 @@ export function StrikeTable() {
             </button>
           ))}
         </div>
-        <p className="mt-2 text-xs text-ash">
+        <p className="lede-sm mt-2">
           {TABLES[pick].rail} rail · {TABLES[pick].set} coins · {TABLES[pick].cue} striker
         </p>
       </div>

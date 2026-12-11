@@ -51,7 +51,7 @@ export function ScreenRail({ screens }: { screens: GameImage[] }) {
                 className="object-cover transition-transform duration-[1.2s] ease-cinema hover:scale-[1.025]"
               />
             </Phone>
-            {screen.caption ? <figcaption className="mt-4 text-center font-text text-[0.92rem] text-ash">{screen.caption}</figcaption> : null}
+            {screen.caption ? <figcaption className="lede-sm mt-4 text-center">{screen.caption}</figcaption> : null}
           </figure>
         ))}
       </div>

@@ -24,7 +24,7 @@ export function FeaturedGames() {
         <div className="absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-ink to-transparent" />
         <div aria-hidden="true" className="grain -z-10" />
 
-        <div className="shell pt-[105vw] pb-12 sm:pt-[78vw] md:pb-16 lg:pt-40">
+        <div className="text-lift shell pt-[105vw] pb-12 sm:pt-[78vw] md:pb-16 lg:pt-40">
           <p className="eyebrow text-gold">{statusLabel[game.status]}</p>
           <h2 id="games-title" className="mt-6">
             <Image
@@ -36,7 +36,7 @@ export function FeaturedGames() {
               className="h-auto w-[62vw] max-w-[400px] drop-shadow-[0_10px_28px_rgba(0,0,0,0.65)]"
             />
           </h2>
-          <p className="lede mt-7 max-w-2xl text-bone/85">{game.summary}</p>
+          <p className="lede mt-7 max-w-2xl text-bone/80">{game.summary}</p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href={`/games/${game.slug}`} className="btn btn-primary">
               Discover the game <Arrow />
@@ -54,7 +54,7 @@ export function FeaturedGames() {
       <dl className="shell grid grid-cols-2 gap-x-6 gap-y-6 border-b border-line py-8 md:grid-cols-6">
         {game.facts.map((fact) => (
           <div key={fact.label}>
-            <dt className="eyebrow text-[0.62rem] text-ash">{fact.label}</dt>
+            <dt className="eyebrow eyebrow-sm text-ash">{fact.label}</dt>
             <dd className="mt-1.5 text-sm font-medium">{fact.value}</dd>
           </div>
         ))}
@@ -67,7 +67,7 @@ export function FeaturedGames() {
       ) : null}
 
       <div className="shell mt-16 flex flex-col justify-between gap-6 border-t border-line pt-8 md:mt-24 md:flex-row md:items-center">
-        <p className="voice text-2xl text-ash md:text-3xl">
+        <p className="voice voice-m text-ash">
           One title today. <span className="text-bone">The shelf is built for more.</span>
         </p>
         <Link href="/games" className="btn btn-ghost self-start md:self-auto">

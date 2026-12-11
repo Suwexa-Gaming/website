@@ -178,9 +178,9 @@ export function BoardReel({ src, srcSmall, poster, slot, boards, shade, label }:
 
       <div className="absolute inset-x-0 bottom-0">
         <div className="shell flex items-end justify-between gap-6 pb-5 md:pb-8">
-          <p className="eyebrow hidden text-[0.6rem] text-bone/50 md:block">{label}</p>
+          <p className="eyebrow eyebrow-sm hidden text-ash md:block">{label}</p>
           <div className="flex w-full flex-col gap-2 md:w-auto md:items-end">
-            <p key={board.name} className="caption-in eyebrow text-[0.62rem] text-bone/85">
+            <p key={board.name} className="caption-in eyebrow eyebrow-sm text-bone/80">
               {board.name} <span className="text-gold">·</span> {board.frame}
             </p>
             <div className="flex items-center justify-between gap-4 md:justify-end">
@@ -223,7 +223,7 @@ export function BoardReel({ src, srcSmall, poster, slot, boards, shade, label }:
                 </button>
               )}
             </div>
-            <p className="eyebrow text-[0.56rem] text-bone/60 md:hidden">{label}</p>
+            <p className="eyebrow eyebrow-sm text-ash md:hidden">{label}</p>
           </div>
         </div>
       </div>

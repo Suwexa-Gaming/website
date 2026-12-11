@@ -20,14 +20,14 @@ export function ArticleCard({ article, large = false, priority = false }: { arti
             />
           </span>
         ) : null}
-        <span className="eyebrow mt-6 flex flex-wrap gap-x-4 text-[0.65rem] text-ash">
+        <span className="eyebrow eyebrow-sm mt-6 flex flex-wrap gap-x-4 text-ash">
           <span className="text-gold">{article.category}</span>
           <time dateTime={article.date}>{formatDate(article.date)}</time>
         </span>
         <span className={`display mt-3 block ${large ? "display-lg" : "display-md"}`}>
           <span className="link-line title-line">{article.title}</span>
         </span>
-        <span className="lede mt-4 block max-w-xl !text-[1.05rem]">{article.excerpt}</span>
+        <span className="lede-sm mt-4 block max-w-xl">{article.excerpt}</span>
       </Link>
     </article>
   );

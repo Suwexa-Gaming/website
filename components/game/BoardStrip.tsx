@@ -51,14 +51,14 @@ export function BoardStrip({ boards, label }: Props) {
                 <Phone>
                   <Image src={board.src} alt={copy ? "" : board.alt} fill sizes="(min-width: 768px) 15rem, 10rem" className="object-cover" />
                 </Phone>
-                <p className="eyebrow mt-5 whitespace-nowrap text-center text-[0.6rem] text-bone/75 md:mt-6">{board.name}</p>
+                <p className="eyebrow eyebrow-sm mt-5 whitespace-nowrap text-center text-bone/80 md:mt-6">{board.name}</p>
               </li>
             )),
           )}
         </ul>
       </div>
       <div className="shell mt-4 flex items-center justify-between gap-6 md:mt-6">
-        <p className="eyebrow text-[0.56rem] text-bone/60 md:text-[0.6rem]">{label}</p>
+        <p className="eyebrow eyebrow-sm text-ash">{label}</p>
         <button
           type="button"
           onClick={() => setPaused((p) => !p)}

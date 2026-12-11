@@ -30,7 +30,7 @@ export function Footer() {
               sizes="(min-width: 768px) 300px, 240px"
               className="h-auto w-[240px] max-w-full md:w-[300px]"
             />
-            <p className="voice mt-6 text-[1.9rem] text-bone md:mt-8 md:text-[2.2rem]">See you at the table.</p>
+            <p className="voice voice-m mt-6 text-bone md:mt-8">See you at the table.</p>
             {follow.length ? (
               <ul aria-label="Suwexa Gaming on other sites" className="mt-6 flex flex-wrap gap-3 md:mt-8">
                 {follow.map((page) => (
@@ -68,7 +68,7 @@ export function Footer() {
                         <Link href={`/games/${game.slug}`} className="link-line mt-1.5 inline-block text-lg font-semibold">
                           {game.title}
                         </Link>
-                        <p className="text-sm text-ash">{game.subtitle}</p>
+                        <p className="lede-sm">{game.subtitle}</p>
                       </div>
                     </div>
                     {game.store.url ? (

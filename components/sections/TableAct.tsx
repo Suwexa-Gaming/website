@@ -39,14 +39,14 @@ export function TableAct({
         shade={
           <>
             {/* Shade for the words, then a soft vignette, then the page's ink at the top and bottom edges. */}
-            <div className="absolute inset-0 bg-gradient-to-t from-ink from-10% via-ink/70 via-40% to-transparent to-70% md:bg-gradient-to-r md:from-ink/80 md:from-0% md:via-ink/45 md:via-40% md:to-transparent md:to-70%" />
+            <div className="absolute inset-0 bg-gradient-to-t from-ink from-20% via-ink/85 via-55% to-ink/20 to-90% md:bg-gradient-to-r md:from-ink/80 md:from-0% md:via-ink/45 md:via-40% md:to-transparent md:to-70%" />
             <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_50%,rgb(8_9_11/0.6)_100%)]" />
             <div className="absolute inset-0 bg-[linear-gradient(to_bottom,var(--color-ink),transparent_16%,transparent_84%,var(--color-ink))]" />
           </>
         }
       />
 
-      <div className="shell flex min-h-[92svh] flex-col justify-end pt-48 pb-36 md:min-h-svh md:justify-center md:py-32">
+      <div className="text-lift shell flex min-h-[92svh] flex-col justify-end pt-48 pb-36 md:min-h-svh md:justify-center md:py-32">
         <p className="eyebrow text-gold">{eyebrow}</p>
         <h2 id={id} className="display display-lg mt-6 max-w-[11ch]">
           {title}

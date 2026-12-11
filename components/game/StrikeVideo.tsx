@@ -128,7 +128,7 @@ export function StrikeVideo({ src, srcSmall, poster, alt, board }: Props) {
           </button>
         ) : null}
       </div>
-      <figcaption className="eyebrow mt-4 text-[0.6rem] text-ash">
+      <figcaption className="eyebrow eyebrow-sm mt-4 text-ash">
         {board} board <span className="text-gold">·</span> footage from the game
       </figcaption>
     </figure>

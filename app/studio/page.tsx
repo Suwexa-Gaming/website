@@ -51,11 +51,11 @@ export default function StudioPage() {
         <div className="absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-ink to-transparent" />
         <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-ink to-transparent" />
         {/* The table is a studio render, not gameplay, and says so. */}
-        <figcaption className="shell eyebrow absolute inset-x-0 bottom-4 text-[0.6rem] text-bone/70">Studio render</figcaption>
+        <figcaption className="shell eyebrow eyebrow-sm absolute inset-x-0 bottom-4 text-bone/80">Studio render</figcaption>
       </figure>
 
       <section aria-label="What we are building" className="section shell grid gap-10 md:grid-cols-12 md:gap-6">
-        <p className="voice text-[2.2rem] md:col-span-7 md:text-[3.4rem]" data-reveal>
+        <p className="voice voice-l md:col-span-7" data-reveal>
           We want to make original games, build worlds people recognise and reach players wherever they happen to be.
         </p>
         <div className="space-y-5 md:col-span-4 md:col-start-9" data-reveal>
@@ -84,7 +84,7 @@ export default function StudioPage() {
             <dl className="md:col-span-5" data-reveal>
               {FACTS.map((fact) => (
                 <div key={fact.label} className="border-t border-line py-4">
-                  <dt className="eyebrow text-[0.62rem] text-ash">{fact.label}</dt>
+                  <dt className="eyebrow eyebrow-sm text-ash">{fact.label}</dt>
                   <dd className="mt-1.5 break-words">{fact.value}</dd>
                 </div>
               ))}
@@ -106,7 +106,7 @@ export default function StudioPage() {
                   <li key={item.href} className="border-b border-line">
                     <a href={item.href} download className="group flex items-center justify-between gap-4 py-4">
                       <span className="font-medium">{item.label}</span>
-                      <span className="flex shrink-0 items-center gap-4 text-sm whitespace-nowrap text-ash">
+                      <span className="lede-sm flex shrink-0 items-center gap-4 whitespace-nowrap">
                         {item.detail}
                         <Arrow className="rotate-90 text-gold" />
                       </span>

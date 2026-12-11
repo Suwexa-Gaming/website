@@ -93,7 +93,7 @@ export function Showcase({ index = "03" }: { index?: string }) {
                 <span>
                   <span className="eyebrow text-gold">0{i + 1}</span>
                   <span className="display display-md mt-2 block">{rule.step}</span>
-                  <span className="voice mt-1.5 block text-xl text-ash md:text-2xl">{rule.note}</span>
+                  <span className="voice voice-s mt-1.5 block text-ash">{rule.note}</span>
                 </span>
               </li>
             ))}
@@ -177,7 +177,7 @@ export function Showcase({ index = "03" }: { index?: string }) {
             </div>
             <div className="absolute inset-x-0 bottom-0">
               <div className="shell flex justify-end pb-4 md:pb-8">
-                <p className="eyebrow text-[0.56rem] text-bone/60 md:text-[0.6rem]">
+                <p className="eyebrow eyebrow-sm text-ash">
                   Ysmeera <span className="text-gold">·</span> a match recorded in the game
                 </p>
               </div>
@@ -192,7 +192,7 @@ export function Showcase({ index = "03" }: { index?: string }) {
             Turn it off when you no longer need it.
           </Discipline>
           <div className="relative left-1/2 mt-12 w-screen -translate-x-1/2 md:mt-16" data-reveal>
-            <BoardStrip boards={BOARDS} label="Ten boards from the game's store, as they look in play" />
+            <BoardStrip boards={BOARDS} label="Ten boards from the game’s store, as they look in play" />
           </div>
         </div>
       </div>

@@ -47,6 +47,13 @@ export function Header() {
           scrolled && !open ? "border-b border-line/70 bg-ink/85 backdrop-blur-md" : "border-b border-transparent"
         }`}
       >
+        {/* At the top of a page the bar is clear; this shade keeps the menu readable over a bright film. */}
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-ink/85 via-ink/45 to-transparent transition-opacity duration-500 ${
+            scrolled || open ? "opacity-0" : "opacity-100"
+          }`}
+        />
         <div className="shell flex h-[4.5rem] items-center justify-between md:h-20">
           <Link href="/" aria-label="Suwexa Gaming, home" className="group relative z-10 flex items-center">
             {/* Drawn at three times its size for sharp screens, so it is served as it is. The S is
@@ -69,7 +76,7 @@ export function Header() {
                   <Link
                     href={item.href}
                     aria-current={isActive(item.href) ? "page" : undefined}
-                    className={`nav-link eyebrow block py-3 transition-colors hover:text-bone ${isActive(item.href) ? "text-gold" : "text-bone/75"}`}
+                    className={`nav-link eyebrow block py-3 transition-colors hover:text-bone ${isActive(item.href) ? "text-gold" : "text-bone/80"}`}
                   >
                     {item.label}
                   </Link>
@@ -87,7 +94,7 @@ export function Header() {
                       <span className="flex items-center justify-between gap-4 px-5 py-4">
                         <span>
                           <span className="block text-sm font-semibold">{featured.title}</span>
-                          <span className="eyebrow mt-1 block text-[0.62rem] text-ash">{statusLabel[featured.status]}</span>
+                          <span className="eyebrow eyebrow-sm mt-1 block text-ash">{statusLabel[featured.status]}</span>
                         </span>
                         <Arrow className="text-gold" />
                       </span>
@@ -99,7 +106,7 @@ export function Header() {
                   key={item.href}
                   href={item.href}
                   aria-current={isActive(item.href) ? "page" : undefined}
-                  className={`nav-link eyebrow py-3 transition-colors hover:text-bone ${isActive(item.href) ? "text-gold" : "text-bone/75"}`}
+                  className={`nav-link eyebrow py-3 transition-colors hover:text-bone ${isActive(item.href) ? "text-gold" : "text-bone/80"}`}
                 >
                   {item.label}
                 </Link>
@@ -155,7 +162,7 @@ export function Header() {
           </span>
           <span className="flex-1">
             <span className="block text-sm font-semibold">{featured.title}</span>
-            <span className="eyebrow mt-1 block text-[0.62rem] text-ash">{statusLabel[featured.status]}</span>
+            <span className="eyebrow eyebrow-sm mt-1 block text-ash">{statusLabel[featured.status]}</span>
           </span>
           <Arrow className="text-gold" />
         </Link>
