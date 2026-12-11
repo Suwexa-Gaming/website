@@ -1,11 +1,12 @@
 import { SectionLabel } from "@/components/ui/primitives";
 import { principles } from "@/content/site";
 
-export function Philosophy() {
+/** `index` is the section's number on the page it sits on: 04 on Home, 02 on Studio. */
+export function Philosophy({ index = "04" }: { index?: string }) {
   return (
     <section aria-labelledby="philosophy-title" className="bg-ink-2">
       <div className="section shell">
-        <SectionLabel index="04">How we work</SectionLabel>
+        <SectionLabel index={index}>How we work</SectionLabel>
         <h2 id="philosophy-title" className="sr-only">
           How we work
         </h2>
