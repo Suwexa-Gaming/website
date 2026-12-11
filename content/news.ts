@@ -39,6 +39,25 @@ export const articles: Article[] = [
     ],
   },
   {
+    slug: "carrom-crest-2-0-3-is-on-google-play",
+    title: "Carrom Crest 2.0.3 is on Google Play",
+    date: "2026-11-18",
+    category: "Release",
+    excerpt: "A smaller download, and in 3D each city's home screen now stands on that city's own backdrop.",
+    image: {
+      src: "/images/carrom-crest/feature-graphic-sandalwood.webp",
+      alt: "The Carrom Crest logo and the words \"Real carrom · Real physics\" beside a sandalwood carrom board with red and white striped edges, on a dark red background.",
+      width: 1024,
+      height: 500,
+    },
+    body: [
+      "Carrom Crest 2.0.3 went live on Google Play on 18 November 2026. Version 2.0.4 has since followed, on 9 December 2026.",
+      "The download is smaller: art and sound the game no longer used, such as the old prologue's backdrops, have been left out.",
+      "In 3D, each city's home screen now stands on that city's own match backdrop, the same one you play on there. The classic table keeps its lounge.",
+      "Ads work as before: reward videos are optional and give bonus coins and Crest Cash, and a short ad appears between some matches.",
+    ],
+  },
+  {
     slug: "carrom-crest-2-0-2-is-on-google-play",
     title: "Carrom Crest 2.0.2 is on Google Play",
     date: "2026-11-16",
